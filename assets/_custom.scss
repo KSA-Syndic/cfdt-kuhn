@@ -1,3 +1,17 @@
+// Charte KSA Syndic (assets/charte, chargée par layouts/partials/charte/css.html) : polices du site.
+body {
+  font-family: var(--charte-font-family-body);
+}
+
+h1, h2, h3, h4, h5, h6,
+.book-brand {
+  font-family: var(--charte-font-family-heading);
+}
+
+code, kbd, samp, pre {
+  font-family: var(--charte-font-family-mono);
+}
+
 // Articles pleine largeur dans hugo-book ({{< interactif … pleine-largeur="true" >}})
 
 :root {
@@ -157,7 +171,7 @@ $book-mobile-breakpoint: 56rem;
     box-sizing: border-box;
     margin: 0;
     padding: #{"max(#{$book-chrome-padding}, env(safe-area-inset-top, 0px))"} $book-chrome-padding 0.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--charte-color-border-inverse);
     position: relative;
     z-index: 130;
   }
@@ -245,7 +259,7 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
   }
 
   .negatif {
-    color: #c0392b;
+    color: var(--charte-color-danger-text);
   }
 }
 
@@ -265,7 +279,7 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
 
 .tableau-kuhn__source {
   font-size: var(--font-size-smaller);
-  color: #495057;
+  color: var(--charte-color-text-muted);
 }
 
 .badges-kuhn {
@@ -280,7 +294,7 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
 }
 
 .book-badge.estimation {
-  --accent-color: #c27413;
+  --accent-color: var(--charte-color-primary-strong);
 }
 
 .cartes-kuhn {
@@ -299,7 +313,7 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
 
 .carte-kuhn__titre,
 .carte-kuhn__detail {
-  color: #495057;
+  color: var(--charte-color-text-muted);
   font-size: var(--font-size-smaller);
 }
 
@@ -318,8 +332,8 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
   display: inline-block;
   padding: 0 0.5rem;
   border-radius: 999px;
-  background: #fdebc8;
-  color: #7a4b00;
+  background: var(--charte-color-warning-subtle);
+  color: var(--charte-color-warning-text);
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -347,7 +361,7 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
   cursor: help;
 
   &[aria-expanded="true"] {
-    background: rgba(0, 85, 187, 0.08);
+    background: var(--charte-color-info-subtle);
   }
 }
 
@@ -362,7 +376,7 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
   color: var(--body-font-color);
   font-size: var(--font-size-smaller);
   line-height: 1.5;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--charte-shadow-popover);
 }
 
 .terme-bulle__fermer {
@@ -536,7 +550,7 @@ html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-a
 .bulle-lien__resume {
   font-size: var(--font-size-smaller);
   line-height: 1.45;
-  color: var(--gray-600, #495057);
+  color: var(--charte-color-text-muted);
 }
 
 .bulle-lien__action {

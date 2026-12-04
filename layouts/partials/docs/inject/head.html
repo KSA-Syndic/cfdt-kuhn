@@ -1,3 +1,7 @@
+{{- /* Charte commune KSA Syndic (sous-module assets/charte, docs/adoption.md de la charte) :
+       polices servies par le site (aucun CDN), variables --charte-*, puis la couche de compatibilité
+       qui redonne aux variables de hugo-book les valeurs de la charte. Chargée après la feuille du thème. */ -}}
+{{- partialCached "charte/css.html" . "charte" -}}
 <link rel="stylesheet" href="/css/pdf-modal.css">
 {{- /* Données des pages interactives (/interactifs/_donnees/) : publiées dès la page d'accueil,
        pour qu'une page autonome les trouve même avant d'être intégrée à un article. */ -}}

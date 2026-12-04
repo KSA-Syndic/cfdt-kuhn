@@ -1,0 +1,14 @@
+{{- /* Feuille de la charte : polices, variables --charte-* et compatibilité hugo-book, en un seul fichier.
+       fonts.css pointe vers ../../fonts/ (chemin du dépôt de la charte) : on publie les polices sous
+       /charte/fonts/ et on réécrit les adresses. */ -}}
+{{- range slice "inter.woff2" "inter-tight.woff2" "ibm-plex-mono-500.woff2" "ibm-plex-mono-600.woff2" -}}
+  {{- $_ := (resources.Get (print "charte/fonts/" .)).RelPermalink -}}
+{{- end -}}
+{{- $polices := replace (resources.Get "charte/dist/css/fonts.css").Content "../../fonts/" ("charte/fonts/" | relURL) -}}
+{{- $css := slice
+      (resources.FromString "charte/polices.css" $polices)
+      (resources.Get "charte/dist/css/tokens.css")
+      (resources.Get "charte/dist/css/compat/hugo-book.css")
+    | resources.Concat "charte/charte.css" | resources.Minify | fingerprint -}}
+<link rel="preload" href="{{ "charte/fonts/inter.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
