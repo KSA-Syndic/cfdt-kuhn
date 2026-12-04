@@ -1,5 +1,6 @@
 node_modules
 .env
 /public/
-/resources/_gen/# Écrit par Hugo (js.Build de la page /apercu/)
+/resources/_gen/
+# Écrit par Hugo (js.Build de la page /apercu/)
 /assets/jsconfig.json
