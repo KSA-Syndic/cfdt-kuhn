@@ -1,4 +1,5 @@
 
+{{- .Page.Store.Set "pdf" true -}}
 {{- $url := .Get "url" -}}
 {{- $page := .Get "page" | default "1" -}}
 {{- $id := printf "pdf-modal-%s-%s" (substr ($url | md5) 0 8) $page -}}

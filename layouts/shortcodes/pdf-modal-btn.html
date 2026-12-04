@@ -6,11 +6,16 @@
 {{- $id := printf "pdf-modal-%s-%s" (substr ($url | md5) 0 8) $page -}}
 {{- $as := .Get "as" | default "link" -}}
 
+{{- /* pdf.js et la fenêtre PDF ne sont chargés que sur les pages qui en ont besoin (docs/inject/body.html) */ -}}
+{{- .Page.Store.Set "pdf" true -}}
+{{- /* Sans JavaScript, le lien ouvre simplement le PDF à la bonne page. */ -}}
+{{- $direct := printf "%s#page=%s" $url $page -}}
+
 {{ $modalHtml := partial "pdf-modal-content.html" (dict "id" $id "title" $title "url" $url "page" $page) }}
 
 {{ if eq $as "button" }}
-<a href="javascript:void(0)" class="book-btn" onclick="injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}</a>
+<a href="{{ $direct }}" class="book-btn" onclick="event.preventDefault(); injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}</a>
 {{ else }}
-<a href="javascript:void(0)" class="pdf-btn-inline" onclick="injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}</a>
+<a href="{{ $direct }}" class="pdf-btn-inline" onclick="event.preventDefault(); injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}</a>
 {{ end }}
 
