@@ -12,6 +12,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tinacms": "^3.15.0"
   },
   "devDependencies": {

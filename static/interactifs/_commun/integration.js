@@ -184,6 +184,10 @@
     if (bulle && courant) placer(courant);
   }, { passive: true });
 
+  /* Pour l'aperçu Tina (/apercu/) : le contenu y est dessiné par React après le chargement,
+     il rebranche donc lui-même les iframes et les termes du glossaire. */
+  w.KuhnIntegration = { brancher: brancher, preparerTermes: preparerTermes };
+
   /* ---------- Démarrage ---------- */
 
   function demarrer() {

@@ -1,0 +1,58 @@
+{{- /* Aperçu en direct de l'admin Tina (docs/apercu-tina.md).
+  L'admin ouvre /apercu/?collection=<collection>&chemin=<fichier> à côté du formulaire (ui.router de
+  tina/config.ts). Le bundle React (assets/apercu/) envoie sa requête à l'admin, qui lui renvoie le
+  contenu à chaque frappe, et le dessine ici avec les mêmes classes que les shortcodes Hugo.
+  Ce que React ne sait pas calculer est pré-rendu plus bas par Hugo : tableaux KUHN, dessins des
+  bulles-liens, adresses des pages interactives. */ -}}
+{{ define "main" }}
+<div id="apercu" class="apercu">
+  <article class="markdown book-article">
+    <p class="apercu__attente">L'aperçu s'affiche ici quand tu ouvres une page dans l'admin.</p>
+  </article>
+</div>
+
+{{- /* Tableaux KUHN : un <template> par tableau de data/kuhn/tableaux.yaml */}}
+<div hidden>
+  {{- range $id, $_ := site.Data.kuhn.tableaux }}
+  <template data-tableau="{{ $id }}">{{ $.RenderString (printf `{{< tableau-kuhn %q >}}` $id) }}</template>
+  {{- end }}
+  {{- range $f := os.ReadDir "layouts/partials/bulle-lien" }}
+  {{- $dessin := strings.TrimSuffix ".html" $f.Name }}
+  <template data-dessin="{{ $dessin }}">{{ partial (printf "bulle-lien/%s" $f.Name) $ }}</template>
+  {{- end }}
+</div>
+
+{{- /* Rubriques (titre, adresse) et pages interactives (adresse avec empreinte) */}}
+{{- $rubriques := dict }}
+{{- range $collection, $chemin := dict "mon_actualite" "/actualites" "mes_droits" "/droits" "mes_outils" "/outils" }}
+  {{- with site.GetPage $chemin }}
+    {{- $rubriques = merge $rubriques (dict $collection (dict "titre" .Title "url" .RelPermalink "chronologique" (.Params.chronologique | default false))) }}
+  {{- end }}
+{{- end }}
+{{- $interactifs := dict }}
+{{- range os.ReadDir "static/interactifs" }}
+  {{- if and .IsDir (fileExists (printf "static/interactifs/%s/index.html" .Name)) }}
+    {{- $interactifs = merge $interactifs (dict .Name (partial "kuhn/url-interactif.html" (dict "nom" .Name "position" "apercu"))) }}
+  {{- end }}
+{{- end }}
+<script type="application/json" id="apercu-reglages">{{ dict "rubriques" $rubriques "interactifs" $interactifs | jsonify | safeJS }}</script>
+
+{{- /* Diagrammes Mermaid (bloc de code « mermaid »), comme render-codeblock-mermaid du thème */}}
+<script src="{{ "mermaid.min.js" | relURL }}"></script>
+{{- with resources.Get "mermaid.json" | minify }}
+<script>mermaid.initialize(Object.assign({{ .Content | safeJS }}, { startOnLoad: false }))</script>
+{{- end }}
+
+{{- $opts := dict
+    "targetPath" "apercu/apercu.js"
+    "jsx" "automatic"
+    "target" "es2020"
+    "minify" hugo.IsProduction
+    "defines" (dict "process.env.NODE_ENV" (cond hugo.IsProduction `"production"` `"development"`))
+}}
+{{- $js := resources.Get "apercu/index.jsx" | js.Build $opts | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
+
+{{ define "toc" }}{{ end }}
+{{ define "footer" }}{{ end }}

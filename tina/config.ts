@@ -1,6 +1,19 @@
 import { defineConfig } from "tinacms";
 
-const branch = process.env.GITHUB_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || process.env.HEAD || "main";
+// TINA_BRANCH : variable du dépôt GitHub, passée par .github/workflows/hugo.yaml
+const branch =
+  process.env.TINA_BRANCH ||
+  process.env.GITHUB_BRANCH ||
+  process.env.GITHUB_REF_NAME ||
+  process.env.VERCEL_GIT_COMMIT_REF ||
+  process.env.HEAD ||
+  "main";
+
+// Aperçu en direct (docs/apercu-tina.md) : l'admin affiche cette page à côté du formulaire.
+// Elle est dessinée par assets/apercu/ et se met à jour à chaque frappe, sans enregistrer.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const apercu = (collection: string) => ({ document }: any) =>
+  `/apercu/?collection=${collection}&chemin=${encodeURIComponent(document._sys.relativePath)}`;
 
 // === TEMPLATES POUR LES SHORTCODES HUGO ===
 
@@ -214,7 +227,7 @@ const hintTemplate = {
         { value: "warning", label: "⚠️ Attention (jaune)" },
         { value: "success", label: "💡 Succès/Astuce (vert)" },
         { value: "tip", label: "✅ Conseil (vert)" },
-        { value: "important", label: "❗ Important (violet)" },
+        { value: "important", label: "❗ Important (orange)" },
         { value: "danger", label: "🚨 Danger (rouge)" },
         { value: "caution", label: "🛑 Prudence (rouge)" },
       ],
@@ -305,6 +318,26 @@ const heroTemplate = {
   ],
 };
 
+// Résumé, vignette et anciennes adresses : listes d'articles, cartes et redirections.
+// Tina n'enregistre que les champs déclarés ici : un champ du front matter absent du schéma serait
+// perdu au premier enregistrement depuis l'admin.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const champsPresentation: any[] = [
+  {
+    type: "string",
+    name: "description",
+    label: "Résumé (une ou deux phrases, affiché dans les listes et les cartes)",
+    ui: { component: "textarea" },
+  },
+  { type: "image", name: "image", label: "Vignette (listes et cartes)" },
+  {
+    type: "string",
+    name: "aliases",
+    label: "Anciennes adresses (redirigées vers cette page)",
+    list: true,
+  },
+];
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const bodyFieldAccueil: any = {
   ...bodyFieldWithShortcodes,
@@ -350,6 +383,7 @@ export default defineConfig({
           include: "_index",
         },
         ui: {
+          router: apercu("page_accueil"),
           allowedActions: {
             create: false,
             delete: false,
@@ -381,6 +415,7 @@ export default defineConfig({
           type: "posts",
         }),
         ui: {
+          router: apercu("mon_actualite"),
           filename: {
             slugify: (values) => {
               const date = new Date().toISOString().split("T")[0];
@@ -396,6 +431,7 @@ export default defineConfig({
           { type: "boolean", name: "bookToC", label: "Afficher table des matières latérale" },
           { type: "string", name: "type", label: "Type", options: ["posts"], ui: { component: "hidden" } },
           { type: "string", name: "tags", label: "Tags", list: true, ui: { component: "tags" } },
+          ...champsPresentation,
           bodyFieldWithShortcodes,
         ],
       },
@@ -416,6 +452,9 @@ export default defineConfig({
           bookToC: true,
           type: "docs",
         }),
+        ui: {
+          router: apercu("mes_droits"),
+        },
         fields: [
           { type: "string", name: "title", label: "Titre", isTitle: true, required: true },
           { type: "datetime", name: "date", label: "Date" },
@@ -423,6 +462,7 @@ export default defineConfig({
           { type: "boolean", name: "bookToC", label: "Afficher table des matières latérale" },
           { type: "string", name: "type", label: "Type", options: ["docs"], ui: { component: "hidden" } },
           { type: "string", name: "tags", label: "Tags", list: true, ui: { component: "tags" } },
+          ...champsPresentation,
           bodyFieldWithShortcodes,
         ],
       },
@@ -443,6 +483,9 @@ export default defineConfig({
           bookToC: false,
           type: "docs",
         }),
+        ui: {
+          router: apercu("mes_outils"),
+        },
         fields: [
           { type: "string", name: "title", label: "Titre", isTitle: true, required: true },
           { type: "datetime", name: "date", label: "Date" },
@@ -451,6 +494,7 @@ export default defineConfig({
           { type: "string", name: "type", label: "Type", options: ["docs"], ui: { component: "hidden" } },
           { type: "string", name: "tags", label: "Tags", list: true, ui: { component: "tags" } },
           { type: "number", name: "weight", label: "Ordre d'affichage" },
+          ...champsPresentation,
           bodyFieldWithShortcodes,
         ],
       },
@@ -465,6 +509,7 @@ export default defineConfig({
           include: "documents",
         },
         ui: {
+          router: apercu("page_documents"),
           allowedActions: {
             create: false,
             delete: false,
@@ -475,6 +520,7 @@ export default defineConfig({
           { type: "datetime", name: "date", label: "Date" },
           { type: "boolean", name: "bookToC", label: "Afficher table des matières latérale" },
           { type: "string", name: "type", label: "Type", options: ["posts"], ui: { component: "hidden" } },
+          { type: "number", name: "weight", label: "Ordre dans le menu" },
           bodyFieldWithShortcodes,
         ],
       },
@@ -489,6 +535,7 @@ export default defineConfig({
           include: "contact",
         },
         ui: {
+          router: apercu("page_contact"),
           allowedActions: {
             create: false,
             delete: false,
@@ -499,7 +546,53 @@ export default defineConfig({
           { type: "datetime", name: "date", label: "Date" },
           { type: "boolean", name: "bookToC", label: "Afficher table des matières latérale" },
           { type: "string", name: "type", label: "Type", options: ["posts"], ui: { component: "hidden" } },
+          { type: "number", name: "weight", label: "Ordre dans le menu" },
           bodyFieldWithShortcodes,
+        ],
+      },
+
+      // === 6. GLOSSAIRE (data/glossaire.yaml, bulles des mots expliqués) ===
+      {
+        name: "glossaire",
+        label: "Glossaire",
+        path: "data",
+        format: "yaml",
+        match: {
+          include: "glossaire",
+        },
+        ui: {
+          allowedActions: {
+            create: false,
+            delete: false,
+          },
+        },
+        fields: [
+          {
+            type: "object",
+            name: "termes",
+            label: "Termes",
+            list: true,
+            ui: {
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              itemProps: (item: any) => ({ label: item?.terme ? `${item.terme} (${item.id})` : "Nouveau terme" }),
+            },
+            fields: [
+              {
+                type: "string",
+                name: "id",
+                label: "Identifiant (dans un texte : [mot](#def-identifiant))",
+                required: true,
+              },
+              { type: "string", name: "terme", label: "Mot expliqué", required: true },
+              {
+                type: "string",
+                name: "definition",
+                label: "Définition (<b>, <i> et jetons {dernier.…} acceptés : docs/pages-interactives.md)",
+                required: true,
+                ui: { component: "textarea" },
+              },
+            ],
+          },
         ],
       },
     ],

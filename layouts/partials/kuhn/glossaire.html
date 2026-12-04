@@ -10,9 +10,14 @@
     "d" $d
 -}}
 {{- $g := dict -}}
-{{- range $id, $e := site.Data.glossaire -}}
-  {{- if not (and $e.terme $e.definition) -}}
-    {{- errorf "[kuhn] data/glossaire.yaml, entrée « %s » : « terme » et « definition » sont obligatoires." $id -}}
+{{- /* data/glossaire.yaml : liste « termes » (id, terme, definition), éditée dans Tina */ -}}
+{{- range $e := site.Data.glossaire.termes -}}
+  {{- $id := $e.id -}}
+  {{- if not (and $id $e.terme $e.definition) -}}
+    {{- errorf "[kuhn] data/glossaire.yaml, entrée « %s » : « id », « terme » et « definition » sont obligatoires." (or $id $e.terme "?") -}}
+  {{- end -}}
+  {{- if isset $g $id -}}
+    {{- errorf "[kuhn] data/glossaire.yaml : l'identifiant « %s » est en double." $id -}}
   {{- end -}}
   {{- $def := partial "kuhn/gabarit.html" (dict "texte" $e.definition "ctx" $ctx) -}}
   {{- $g = merge $g (dict $id (dict "terme" $e.terme "definition" $def)) -}}

@@ -19,7 +19,7 @@ data/kuhn/
   affaire.yaml      paramètres de « L'affaire des 2,6 % » (exercice examiné, chiffres Pappers)
   reglages.yaml     premier exercice affiché, nombre d'actions
   tableaux.yaml     description des tableaux {{< tableau-kuhn >}}
-data/glossaire.yaml définitions des termes (bulles)
+data/glossaire.yaml définitions des termes (bulles), liste « termes » (id, terme, definition), éditée dans Tina
 
 layouts/partials/kuhn/
   donnees.html      LE calcul : brut + formules + repères + contrôles (errorf / warnf)
@@ -67,7 +67,8 @@ transmise à l'iframe : `…/lire-les-comptes/?image=3` ouvre l'image 3.
 
 Pourquoi une iframe : la page marche seule exactement comme une fois intégrée (aucune collision de CSS
 ou de JS avec le thème), ses `@media` suivent la largeur réelle du bloc, Tina ne touche jamais au
-HTML, et il n'y a aucune chaîne de compilation JS. Contreparties : le texte de l'iframe n'est pas
+HTML, et il n'y a aucune chaîne de compilation JS sur le site public (seule la page `/apercu/` de
+l'admin Tina embarque un bundle React, compilé par Hugo : voir `docs/apercu-tina.md`). Contreparties : le texte de l'iframe n'est pas
 indexé avec l'article (le texte de fond et les tableaux restent donc dans le `.md`), les infobulles
 restent dans leur cadre, et le cache de GitHub Pages (environ 10 minutes) peut retarder une mise à jour
 des fichiers secondaires (`style.css`, `script.js`).
@@ -153,6 +154,19 @@ horizontalement sur mobile. Leurs colonnes suivent les exercices disponibles.
   choisie), `{@}` (année de la ligne). Formats : `0`, `1`, `2`, `s1` (signe), `z1` (« — » si nul),
   suffixe `m` (M€) ou `p` (%). Le détail est en tête de `tableaux.yaml`.
 - Ajouter l'identifiant à la liste de choix « Tableau de chiffres KUHN » de `tina/config.ts` (`tableauxKuhn`).
+
+### Glossaire : `data/glossaire.yaml`
+
+Une entrée de la liste `termes` par mot expliqué : `id` (appelé par `[mot](#def-<id>)` dans un `.md`
+ou `data-def="<id>"` dans une page interactive), `terme` et `definition`. Les militants les modifient
+dans l'admin Tina, collection « Glossaire ». La définition accepte un peu de HTML (`<b>`, `<i>`) et
+des jetons remplacés à la compilation (`layouts/partials/kuhn/gabarit.html`) :
+
+- `{dernier.CHAMP|1}` : valeur du dernier exercice, 1 décimale (`|0` entier, `|s1` avec signe) ;
+- `{affaire.CHAMP|1}` : valeur de l'exercice examiné par « L'affaire des 2,6 % » (`data/kuhn/affaire.yaml`) ;
+- `{dernier.annee}` : l'année elle-même.
+
+Un identifiant en double ou une entrée incomplète arrête la compilation.
 
 ## 7. Ajouter un exercice
 
