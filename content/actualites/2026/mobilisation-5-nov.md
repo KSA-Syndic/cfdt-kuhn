@@ -5,6 +5,7 @@ title: "Jeudi 5 novembre : grève pour les salaires"
 type: "posts"
 tags: ["grève", "manifestation", "salaire", "budget", "industrie", "intersyndicale"]
 bookToC: false
+image: "/uploads/images/actus/optimisation-sociale-cfdt.jpg"
 ---
 
 {{< image src="/uploads/images/actus/optimisation-sociale-cfdt.jpg" alt="Affiche de la CFDT : « Optimisation fiscale », avec le mot « fiscale » barré et remplacé par « sociale »" title="Optimisation sociale" loading="lazy" class="book-image--narrow" >}}

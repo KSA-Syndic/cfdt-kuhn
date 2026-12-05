@@ -170,6 +170,20 @@ a.marque,
   }
 }
 
+// Le logo dit déjà « CFDT » : à côté, le nom de la section, comme le veut l'usage CFDT (logo + structure)
+.marque__nom {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--charte-font-line-height-tight);
+
+  small {
+    color: var(--charte-color-text-muted);
+    font-family: var(--charte-font-family-body);
+    font-size: var(--charte-font-size-xs);
+    font-weight: var(--charte-font-weight-medium);
+  }
+}
+
 .nav-principale {
   align-self: stretch;
 

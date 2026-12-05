@@ -5,6 +5,7 @@ title: "Grève contre le projet de budget"
 type: "posts"
 tags: ["grève", "budget", "austérité", "retraite", "salaire", "franchise", "férié", "congé"]
 bookToC: false
+image: "/uploads/images/actus/greve.jpg"
 ---
 
 {{< image src="/uploads/images/actus/greve.jpg" alt="Grève !" title="Grève !" loading="lazy" >}}
