@@ -295,30 +295,17 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   cursor: pointer;
 }
 
-// Contenu d'un autre site ({{< iframe >}}, le simulateur par exemple) : cadre arrondi comme le reste
+// Contenu d'un autre site ({{< iframe >}}, le simulateur par exemple) : un trait autour du cadre
 .markdown iframe.cadre-integre {
   display: block;
   box-sizing: border-box;
   border: var(--charte-border-width) solid var(--charte-color-border);
-  border-radius: var(--charte-radius-md);
 }
 
-// Encadrés {{< hint >}}, alertes > [!NOTE] et citations : bloc arrondi (radius.md de la charte). La barre
-// de couleur à gauche est une ombre intérieure, qui suit l'arrondi : la bordure gauche épaisse du thème
-// faisait un angle vif contre les coins arrondis.
+// Encadrés {{< hint >}}, alertes > [!NOTE] et citations : angles droits (charte, radius.none), barre de
+// couleur à gauche du thème (4 px, couleur du type d'encadré)
 .markdown blockquote {
-  padding: var(--charte-space-sm) var(--charte-space-md) var(--charte-space-sm) calc(var(--charte-space-md) + 4px);
-  border: 0;
-  border-radius: var(--charte-radius-md);
-  box-shadow: inset 4px 0 0 var(--hint-accent, var(--charte-color-border-strong));
-}
-
-.markdown .book-hint {
-  @each $name in (note, tip, important, warning, caution, default, info, success, danger) {
-    &.#{$name} {
-      --hint-accent: var(--color-accent-#{$name});
-    }
-  }
+  border-radius: var(--charte-radius-none);
 }
 
 // Cartes posées directement dans {{% columns %}}, sans liste : Tina ne sait pas garder une carte
@@ -371,7 +358,7 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   padding: var(--charte-space-sm);
   vertical-align: top;
   border: var(--charte-border-width) solid var(--charte-color-border);
-  border-radius: 1rem;
+  border-radius: var(--charte-radius-lg);
   background: var(--charte-color-background);
   text-align: left;
   text-decoration: none;
@@ -419,7 +406,7 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   overflow: hidden;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: var(--charte-radius-lg);
+  border-radius: var(--charte-radius-sm);
   background: linear-gradient(135deg, var(--bulle-teinte), var(--bulle-teinte-2));
 }
 
@@ -427,7 +414,7 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: var(--charte-radius-lg);
+  border-radius: var(--charte-radius-sm);
   transition: transform var(--charte-motion-duration-slow) var(--charte-motion-easing-standard);
 
   .bulle-lien__dessin {
@@ -482,7 +469,7 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   min-height: 2.5rem;
   margin-top: auto;
   padding: 0 var(--charte-space-md);
-  border-radius: var(--charte-radius-md);
+  border-radius: var(--charte-radius-button);
   background: var(--charte-color-button-primary-background);
   color: var(--charte-color-button-primary-text);
   font-size: var(--charte-font-size-sm);

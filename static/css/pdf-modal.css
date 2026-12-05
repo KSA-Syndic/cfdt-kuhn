@@ -103,7 +103,7 @@
   background-color: var(--charte-color-button-secondary-background, #fff);
   border: 1px solid var(--charte-color-button-secondary-border, #d5dae1);
   color: var(--charte-color-button-secondary-text, #14171c);
-  border-radius: var(--charte-radius-md, 8px);
+  border-radius: var(--charte-radius-button, 0);
   padding: 0.2em 0.6em;
   font-size: 1em;
   font-weight: 600;

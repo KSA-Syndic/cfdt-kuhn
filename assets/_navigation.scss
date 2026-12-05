@@ -107,7 +107,7 @@ a.bouton,
   min-height: var(--charte-size-target);
   padding: var(--charte-space-xs) var(--charte-space-lg);
   border: var(--charte-border-width) solid var(--charte-color-button-primary-background);
-  border-radius: var(--charte-radius-md);
+  border-radius: var(--charte-radius-button);
   background: var(--charte-color-button-primary-background);
   color: var(--charte-color-button-primary-text);
   font-family: inherit;
@@ -428,7 +428,7 @@ a.marque,
     min-width: var(--charte-size-target);
     min-height: var(--charte-size-target);
     padding: 0 var(--charte-space-sm);
-    border-radius: var(--charte-radius-md);
+    border-radius: var(--charte-radius-button);
     font-weight: var(--charte-font-weight-medium);
     list-style: none;
 
@@ -1051,7 +1051,7 @@ a.pastille {
     min-height: var(--charte-size-target);
     padding: 0 var(--charte-space-md);
     border: var(--trait);
-    border-radius: var(--charte-radius-md);
+    border-radius: var(--charte-radius-button);
     background: var(--charte-color-background);
     color: var(--charte-color-link);
     font-weight: var(--charte-font-weight-medium);
