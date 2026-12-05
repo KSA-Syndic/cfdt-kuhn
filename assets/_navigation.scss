@@ -90,10 +90,10 @@ body {
   max-width: var(--charte-size-content-max);
 }
 
-// ---------- Boutons (charte : color.button.*) ----------
-// Deux variantes pour tout le site. .bouton : l'action principale d'un bloc (orange foncé).
-// .bouton--second : les autres, et tous les boutons écrits dans le texte ({{< button >}}, bouton PDF,
-// lien class="book-btn"), qui reprennent la classe book-btn du thème.
+// ---------- Boutons (charte 1.3 : color.button.*, button.*, radius.button) ----------
+// En pilule, comme sur cfdt.fr. Deux variantes pour tout le site. .bouton : l'action principale d'un
+// bloc (orange foncé). .bouton--second : les autres (fond pêche), et tous les boutons écrits dans le
+// texte ({{< button >}}, bouton PDF, lien class="book-btn"), qui reprennent la classe book-btn du thème.
 
 a.bouton,
 .bouton,
@@ -102,10 +102,10 @@ a.bouton,
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: var(--charte-space-sm);
+  gap: var(--charte-button-gap);
   box-sizing: border-box;
-  min-height: var(--charte-size-target);
-  padding: var(--charte-space-xs) var(--charte-space-lg);
+  min-height: var(--charte-button-height);
+  padding: var(--charte-button-padding-y) var(--charte-button-padding-x);
   border: var(--charte-border-width) solid var(--charte-color-button-primary-background);
   border-radius: var(--charte-radius-button);
   background: var(--charte-color-button-primary-background);
@@ -159,7 +159,7 @@ a.bouton--second,
 
 // Dans le texte : un peu d'air quand ils s'empilent, et retour à la ligne si le texte est long (mobile)
 .markdown a.book-btn[href] {
-  margin: var(--charte-space-xs) var(--charte-space-xs) var(--charte-space-xs) 0;
+  margin: var(--charte-space-xs) var(--charte-button-spacing) var(--charte-space-xs) 0;
   white-space: normal;
 }
 
@@ -633,20 +633,25 @@ a.marque,
 }
 
 // Cartes : tout le bloc mène à la page (lien étendu du titre)
+// Carte de la charte (1.3) : angles droits, ombre pleine décalée ; au survol elle se soulève
 .carte {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--charte-space-sm);
   box-sizing: border-box;
-  padding: var(--charte-space-lg);
-  border: var(--trait);
-  border-radius: var(--charte-radius-lg);
-  background: var(--charte-color-background);
-  transition: border-color var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
+  padding: var(--charte-card-padding);
+  border: var(--charte-border-width) solid var(--charte-color-card-border);
+  border-radius: var(--charte-radius-card);
+  background: var(--charte-color-card-background);
+  box-shadow: var(--charte-shadow-card);
+  transition:
+    transform var(--charte-motion-duration-normal) var(--charte-motion-easing-standard),
+    box-shadow var(--charte-motion-duration-normal) var(--charte-motion-easing-standard);
 
   &:hover {
-    border-color: var(--charte-color-border-strong);
+    box-shadow: var(--charte-shadow-card-hover);
+    transform: translate(calc(-1 * var(--charte-card-lift)), calc(-1 * var(--charte-card-lift)));
   }
 
   &:focus-within {
@@ -672,10 +677,79 @@ a.marque,
   &:hover .carte__titre a {
     text-decoration: underline;
   }
+}
+
+// Détail des cartes (carte.html) : résumé et sujets. Avec une souris, il s'ouvre sous la carte au
+// survol ou au focus, par-dessus ce qui suit, sans rien décaler ; un clic dessus mène à la page
+// (navigation.js). Sur écran tactile, il est masqué à l'œil mais reste lu par les lecteurs d'écran.
+.carte__plus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--charte-space-sm);
 
   .etiquettes {
-    margin-top: auto;
     padding-top: var(--charte-space-xs);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .carte__plus {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carte__plus {
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
+  }
+
+  .carte:hover .carte__plus,
+  .carte:focus-within .carte__plus {
+    opacity: 1;
+    // petite attente au survol : balayer la page à la souris n'ouvre rien
+    transition-delay: 120ms;
+  }
+
+  .carte:not(.carte--ligne) {
+    &:hover,
+    &:focus-within {
+      z-index: 2;
+      box-shadow: var(--charte-shadow-card-hover);
+    }
+
+    .carte__plus {
+      position: absolute;
+      z-index: 2;
+      top: 100%;
+      right: calc(-1 * var(--charte-border-width));
+      left: calc(-1 * var(--charte-border-width));
+      padding: 0 var(--charte-space-lg) var(--charte-space-lg);
+      border: var(--charte-border-width) solid var(--charte-color-card-border);
+      border-top: 0;
+      background: var(--charte-color-card-background);
+      // même ombre décalée que la carte : le détail la prolonge vers le bas
+      box-shadow: var(--charte-shadow-card-hover);
+      clip-path: inset(0 -2rem -2rem);
+      pointer-events: none;
+    }
+
+    &:hover .carte__plus,
+    &:focus-within .carte__plus {
+      pointer-events: auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte__plus {
+    transition: none !important;
   }
 }
 
@@ -683,7 +757,7 @@ a.marque,
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--charte-radius-lg);
+  border-radius: var(--charte-radius-card);
 }
 
 .carte__date {
@@ -746,6 +820,10 @@ a.marque,
   .carte {
     flex: 1;
   }
+
+  > li {
+    position: relative;
+  }
 }
 
 .tuiles {
@@ -771,7 +849,7 @@ a.marque,
   height: 100%;
   padding: var(--charte-space-md) var(--charte-space-lg);
   border: var(--charte-border-width) solid var(--charte-color-background-subtle);
-  border-radius: var(--charte-radius-lg);
+  border-radius: var(--charte-radius-card);
   background: var(--charte-color-background-subtle);
 
   &:hover {
@@ -919,10 +997,6 @@ a.marque,
   }
 }
 
-.acces__intro {
-  color: var(--charte-color-text-muted);
-}
-
 // ---------- Listes : actualités, sujets ----------
 
 .filtres {
@@ -999,8 +1073,8 @@ a.pastille {
 .carte--ligne {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  grid-template-areas: "img date" "img titre" "img resume" "img tags";
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas: "img date" "img titre" "img plus";
+  grid-template-rows: auto auto 1fr;
   column-gap: var(--charte-space-lg);
   row-gap: var(--charte-space-sm);
   padding: var(--charte-space-md);
@@ -1020,15 +1094,13 @@ a.pastille {
     font-size: var(--charte-font-size-xl);
   }
 
-  .carte__resume {
-    grid-area: resume;
-    font-size: var(--charte-font-size-md);
-    -webkit-line-clamp: 2;
+  .carte__plus {
+    grid-area: plus;
   }
 
-  .etiquettes {
-    grid-area: tags;
-    align-self: end;
+  .carte__resume {
+    font-size: var(--charte-font-size-md);
+    -webkit-line-clamp: 2;
   }
 }
 
@@ -1196,7 +1268,7 @@ a.pastille {
 .contact-aside {
   margin-top: var(--charte-space-xl);
   padding: var(--charte-space-md);
-  border-radius: var(--charte-radius-lg);
+  border-radius: var(--charte-radius-card);
   background: var(--charte-color-background-subtle);
   font-size: var(--charte-font-size-sm);
 
@@ -1586,8 +1658,8 @@ a.pastille {
 
   .carte--ligne {
     grid-template-columns: minmax(0, 1fr) 5.5rem;
-    grid-template-areas: "date img" "titre img" "resume resume" "tags tags";
-    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: "date img" "titre img" "plus plus";
+    grid-template-rows: auto 1fr auto;
     column-gap: var(--charte-space-md);
 
     .vignette {

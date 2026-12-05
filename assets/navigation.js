@@ -32,3 +32,12 @@
     if (!e.target.closest('.entete-site')) toutFermer(false);
   });
 })();
+
+// Cartes (carte.html) : le détail qui s'ouvre sous une carte au survol en fait partie ; un clic
+// dessus mène à la page, comme un clic sur la carte.
+document.addEventListener('click', function (e) {
+  var plus = e.target.closest && e.target.closest('.carte__plus');
+  if (!plus || e.target.closest('a')) return;
+  var lien = plus.closest('.carte').querySelector('.carte__titre a');
+  if (lien) lien.click();
+});

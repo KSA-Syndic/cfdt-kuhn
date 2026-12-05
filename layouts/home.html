@@ -1,6 +1,8 @@
 {{- /* Accueil : le bloc {{% hero %}} de content/_index.md (modifiable dans Tina) sur un bandeau
        orange pâle, les 3 dernières actualités, les accès rapides « Mes droits » et « Outils », puis
-       la suite du texte de _index.md. Les cartes et les tuiles se calculent toutes seules. */ -}}
+       la suite du texte de _index.md. Les cartes et les tuiles se calculent toutes seules.
+       Écran allégé : cartes réduites à la date et au titre (le résumé s'ouvre au survol), tuiles
+       réduites au titre ; la présentation de chaque rubrique est sur sa propre page. */ -}}
 {{ define "main" }}
 {{- $contenu := .Content }}
 {{- $hero := "" }}
@@ -52,12 +54,9 @@
       {{- $pages := partial "navigation/pages-rubrique.html" . }}
       <div class="acces__rubrique{{ if eq $i 0 }} acces__rubrique--large{{ end }}">
         <h2 class="titre-bloc"><a href="{{ .RelPermalink }}">{{ partial "navigation/libelle.html" . }}</a></h2>
-        {{- $intro := .Content | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
-        {{- with findRE `^.+?[.!?…](\s|$)` $intro 1 }}{{ $intro = index . 0 }}{{ end }}
-        {{- with $intro }}<p class="acces__intro">{{ . }}</p>{{ end }}
         <ul class="tuiles{{ if ne $i 0 }} tuiles--1{{ end }}">
           {{- range $pages }}
-          <li>{{ partial "navigation/tuile.html" . }}</li>
+          <li>{{ partial "navigation/tuile.html" (dict "Page" . "Court" true) }}</li>
           {{- end }}
         </ul>
       </div>

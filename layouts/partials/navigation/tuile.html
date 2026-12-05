@@ -1,10 +1,18 @@
 {{- /* Tuile d'accès rapide (accueil, page d'une rubrique) : titre en lien étendu, puis la première
-       phrase du résumé (au moins 50 caractères, pour ne pas s'arrêter à une question d'accroche). */ -}}
-{{- $texte := partial "navigation/resume.html" (dict "Page" . "Longueur" 400) -}}
-{{- with findRE `^.{50,}?[.!?…](\s|$)` $texte 1 }}{{ $texte = index . 0 | strings.TrimSpace }}{{ end -}}
-<div class="tuile">
+       phrase du résumé (au moins 50 caractères, pour ne pas s'arrêter à une question d'accroche).
+       Paramètres : Page ; Court (titre seul, pour l'accueil : la phrase reste sur la page de la
+       rubrique). On peut aussi passer la page seule. */ -}}
+{{- $page := . -}}
+{{- $court := false -}}
+{{- if reflect.IsMap . }}{{ $page = .Page }}{{ $court = .Court }}{{ end -}}
+{{- $texte := "" -}}
+{{- if not $court -}}
+  {{- $texte = partial "navigation/resume.html" (dict "Page" $page "Longueur" 400) -}}
+  {{- with findRE `^.{50,}?[.!?…](\s|$)` $texte 1 }}{{ $texte = index . 0 | strings.TrimSpace }}{{ end -}}
+{{- end -}}
+<div class="tuile{{ if $court }} tuile--court{{ end }}">
   <div>
-    <h3><a class="lien-etendu" href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a></h3>
+    <h3><a class="lien-etendu" href="{{ $page.RelPermalink }}">{{ partial "docs/title" $page }}</a></h3>
     {{- with $texte }}
     <p>{{ . | truncate 140 }}</p>
     {{- end }}
