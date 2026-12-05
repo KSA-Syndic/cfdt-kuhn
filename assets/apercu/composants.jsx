@@ -1,7 +1,8 @@
 // Un composant par template de tina/config.ts : même HTML et mêmes classes que le shortcode Hugo
 // (layouts/shortcodes/<nom>.html), pour que la feuille de style du site s'applique telle quelle.
 // Ajouter un shortcode : docs/apercu-tina.md.
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 
 const reglages = JSON.parse(document.getElementById("apercu-reglages").textContent);
@@ -81,8 +82,39 @@ function Iframe({ src, height, title }) {
   );
 }
 
-function Html({ children }) {
-  return <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: children || "" }} />;
+// HTML écrit tel quel dans le markdown (Hugo le laisse passer, markup.goldmark.renderer.unsafe).
+// Tina le range en nœuds « html » (bloc) ou « html_inline » (dans une phrase) et, par défaut, l'affiche
+// en texte. Un shortcode simple écrit dans ce HTML (« <br> » puis {{< pdf-modal-btn … >}}) n'est pas
+// reconnu par Tina : on le dessine ici avec son composant, comme Hugo le ferait.
+const SHORTCODE = /\{\{<\s*([\w-]+)((?:\s+(?:[\w-]+=)?"[^"]*")*)\s*\/?>\}\}/g;
+
+function parametres(texte) {
+  const p = {};
+  for (const [, nom, valeur] of texte.matchAll(/(?:([\w-]+)=)?"([^"]*)"/g)) p[nom || "_value"] = valeur;
+  return p;
+}
+
+function htmlBrut(html) {
+  return (html || "").replace(SHORTCODE, (tout, nom, texte) => {
+    const Composant = composants[nom.replace(/-/g, "_")];
+    if (!Composant) return "";
+    try {
+      return renderToStaticMarkup(<Composant {...parametres(texte)} />);
+    } catch {
+      return "";
+    }
+  });
+}
+
+// Template « HTML personnalisé » ({{< html >}}…{{< /html >}}, champ children) et nœud « html » de Tina
+// (champ value), qui arrivent tous deux sous le nom « html ».
+function Html({ children, value }) {
+  const html = typeof children === "string" ? children : value;
+  return <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: htmlBrut(html) }} />;
+}
+
+function HtmlEnLigne({ value }) {
+  return <span style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: htmlBrut(value) }} />;
 }
 
 // La modale PDF n'est pas chargée dans l'aperçu : le lien ouvre le PDF dans un onglet.
@@ -210,6 +242,7 @@ const composants = {
   image: Image,
   iframe: Iframe,
   html: Html,
+  html_inline: HtmlEnLigne,
   pdf_modal_btn: PdfModalBtn,
   interactif: Interactif,
   tableau_kuhn: TableauKuhn,
@@ -220,19 +253,37 @@ const composants = {
   code_block: BlocCode,
 };
 
-// Titres « ## Texte {#ancre} » : Hugo retire l'ancre du texte, on fait pareil.
-function retirerAncres(noeud) {
-  if (!noeud || typeof noeud !== "object") return;
-  if (/^h[1-6]$/.test(noeud.type) && Array.isArray(noeud.children)) {
-    const dernier = noeud.children[noeud.children.length - 1];
-    if (dernier?.type === "text") dernier.text = dernier.text.replace(/\s*\{#[\w-]+\}\s*$/, "");
+// Arbre de Tina remis en forme avant l'affichage (copie : le document de l'admin reste intact)
+function preparer(noeud) {
+  if (!noeud || typeof noeud !== "object" || !Array.isArray(noeud.children)) return noeud;
+  let enfants = noeud.children.map(preparer);
+
+  // Titres « ## Texte {#ancre} » : Hugo retire l'ancre du texte, on fait pareil.
+  if (/^h[1-6]$/.test(noeud.type)) {
+    const dernier = enfants[enfants.length - 1];
+    if (dernier?.type === "text") {
+      enfants = [...enfants.slice(0, -1), { ...dernier, text: dernier.text.replace(/\s*\{#[\w-]+\}\s*$/, "") }];
+    }
   }
-  if (Array.isArray(noeud.children)) noeud.children.forEach(retirerAncres);
+
+  // Une balise ouverte dans une phrase (<a …>) et sa fermeture (</a>) arrivent en morceaux séparés,
+  // avec le texte entre les deux : on recolle la phrase en un seul morceau de HTML.
+  if (enfants.length > 1 && enfants.some((e) => e.type === "html_inline")) {
+    const html = enfants
+      .map((e) =>
+        e.type === "html_inline"
+          ? e.value
+          : renderToStaticMarkup(<TinaMarkdown content={{ type: "root", children: [e] }} components={composants} />),
+      )
+      .join("");
+    enfants = [{ type: "html_inline", value: html, children: [{ type: "text", text: "" }] }];
+  }
+  return { ...noeud, children: enfants };
 }
 
 // Corps rich-text de Tina (arbre), dessiné avec les composants ci-dessus
 export function Riche({ content }) {
-  if (!content) return null;
-  retirerAncres(content);
-  return <TinaMarkdown content={content} components={composants} />;
+  const contenu = useMemo(() => preparer(content), [content]);
+  if (!contenu) return null;
+  return <TinaMarkdown content={contenu} components={composants} />;
 }

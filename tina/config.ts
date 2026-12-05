@@ -75,7 +75,9 @@ const pdfModalBtnTemplate = {
     name: "pdf-modal-btn",
   },
   fields: [
-    { name: "url", label: "URL du PDF", type: "string", required: true },
+    // Choisi dans les médias (static/uploads/documents/…), PDF seulement. Tina enregistre l'adresse
+    // « /uploads/documents/… », comme avant.
+    { name: "url", label: "Document PDF", type: "image", accept: "pdf", required: true },
     { name: "text", label: "Texte affiché", type: "string", required: true },
     { name: "page", label: "Page à afficher", type: "string" },
     { name: "as", label: "Style", type: "string", options: [{ value: "link", label: "Lien" }, { value: "button", label: "Bouton" }] },
@@ -264,17 +266,7 @@ const detailsTemplate = {
 // Liste complète des templates pour le body
 const shortcodeTemplates = [hintTemplate, detailsTemplate, ...innerTemplates];
 
-// Champ body avec shortcodes
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const bodyFieldWithShortcodes: any = {
-  type: "rich-text",
-  name: "body",
-  label: "Contenu",
-  isBody: true,
-  templates: shortcodeTemplates,
-};
-
-// === PAGE D'ACCUEIL : cartes en colonnes ===
+// === Cartes en colonnes (accueil, fiches) ===
 // Les cartes se posent directement dans les colonnes, sans liste à puces : Tina colle sur une seule
 // ligne une carte placée dans un élément de liste (titre et texte fusionnés).
 const cardTemplate = {
@@ -302,6 +294,17 @@ const columnsTemplate = {
   fields: [
     { name: "children", label: "Cartes (côte à côte)", type: "rich-text", templates: [cardTemplate] },
   ],
+};
+
+// Champ body avec shortcodes, cartes en colonnes comprises (page Convention, par exemple) : un
+// shortcode absent de cette liste n'est pas reconnu par Tina, qui le montre en texte.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const bodyFieldWithShortcodes: any = {
+  type: "rich-text",
+  name: "body",
+  label: "Contenu",
+  isBody: true,
+  templates: [...shortcodeTemplates, columnsTemplate, cardTemplate],
 };
 
 // Bloc d'ouverture (layouts/shortcodes/hero.html) : remplace un <div class="book-hero"> brut, verrouillé dans Tina
@@ -341,7 +344,7 @@ const champsPresentation: any[] = [
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const bodyFieldAccueil: any = {
   ...bodyFieldWithShortcodes,
-  templates: [heroTemplate, columnsTemplate, cardTemplate, ...shortcodeTemplates],
+  templates: [heroTemplate, ...bodyFieldWithShortcodes.templates],
 };
 
 export default defineConfig({
