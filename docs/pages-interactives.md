@@ -29,7 +29,7 @@ layouts/partials/kuhn/
 layouts/shortcodes/
   interactif.html   {{< interactif … >}}
   tableau-kuhn.html {{< tableau-kuhn … >}}
-  bulle-lien.html   {{< bulle-lien … >}} (bulle mouvante : page en plein écran ou lien ; dessins dans
+  bulle-lien.html   {{< bulle-lien … >}} (carte avec dessin : page en plein écran ou lien ; dessins dans
                     layouts/partials/bulle-lien/)
 layouts/partials/kuhn/url-interactif.html  adresse d'une page autonome avec son empreinte (?v=…)
 
@@ -79,7 +79,7 @@ Dans les `.md` :
 - un tableau de chiffres : `{{< tableau-kuhn "rentabilite" >}}` (voir section 6) ;
 - **une page interactive qui vit en plein écran** (tutoriel, tableau dynamique, enquête) ne s'intègre pas en
   iframe au milieu du texte, et n'a pas besoin d'un article à elle : on pose, à l'endroit du texte qui en parle,
-  une **bulle mouvante** qui l'agrandit en plein écran au clic (`static/interactifs/_commun/plein-ecran.js`) :
+  une **bulle-lien** (carte avec un dessin et un bouton) qui l'agrandit en plein écran au clic (`static/interactifs/_commun/plein-ecran.js`) :
   `{{< bulle-lien nom="lire-les-comptes" titre="…" texte="…" dessin="comptes" >}}`. L'article Résultats en
   porte trois : le tutoriel en introduction, l'enquête au constat 2, le tableau dynamique au constat 4.
   - `nom` : la page ouverte en plein écran ; `href` (facultatif) : la page ouverte sans JavaScript, ou,

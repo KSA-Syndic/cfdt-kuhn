@@ -26,8 +26,9 @@
 
   /** Découpe qui ramène la fenêtre plein écran au dessin de la bulle. */
   function decoupeBulle(bulle) {
-    var r = (bulle.querySelector('.bulle-lien__image') || bulle).getBoundingClientRect();
-    var rayon = Math.round(Math.min(r.width, r.height) / 2);
+    var cadre = bulle.querySelector('.bulle-lien__image') || bulle;
+    var r = cadre.getBoundingClientRect();
+    var rayon = Math.round(parseFloat(w.getComputedStyle(cadre).borderTopLeftRadius) || 0);
     return 'inset(' + Math.round(r.top) + 'px ' + Math.round(w.innerWidth - r.right) + 'px ' +
       Math.round(w.innerHeight - r.bottom) + 'px ' + Math.round(r.left) + 'px round ' + rayon + 'px)';
   }

@@ -73,6 +73,7 @@ function Image({ src, alt, title, class: classe, loading }) {
 function Iframe({ src, height, title }) {
   return (
     <iframe
+      className="cadre-integre"
       src={src}
       style={{ width: "100%", height: height || "600px" }}
       title={title || "Contenu intégré"}
@@ -163,14 +164,18 @@ function BulleLien({ nom, href, titre, texte, dessin }) {
   return (
     <a className={`bulle-lien bulle-lien--${d}`} href={href || url || "#"}>
       <span className="bulle-lien__forme" aria-hidden="true">
-        <span className="bulle-lien__halo"></span>
-        <span className="bulle-lien__halo bulle-lien__halo--2"></span>
         <span className="bulle-lien__image" dangerouslySetInnerHTML={{ __html: image }} />
       </span>
       <span className="bulle-lien__texte">
+        {url && <span className="bulle-lien__type">Page interactive</span>}
         <span className="bulle-lien__titre">{titre}</span>
         {texte && <span className="bulle-lien__resume">{texte}</span>}
-        <span className="bulle-lien__action">{url ? "Ouvrir en plein écran" : "Ouvrir"}&nbsp;→</span>
+        <span className="bulle-lien__action">
+          {url ? "Ouvrir en plein écran" : "Ouvrir"}
+          <svg className="icone" aria-hidden="true">
+            <use href="#i-fleche" />
+          </svg>
+        </span>
       </span>
     </a>
   );

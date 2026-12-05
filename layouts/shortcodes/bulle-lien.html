@@ -1,6 +1,7 @@
 {{- /*
   {{< bulle-lien nom="lire-les-comptes" titre="Lire les comptes en images" texte="…" dessin="comptes" >}}
-  Une bulle mouvante (le dessin, au contour qui ondule, sur deux halos qui se déforment à contretemps).
+  Une carte : le dessin dans un cadre teinté, « Page interactive » (avec nom), le titre, la phrase et un
+  bouton. Styles : assets/_custom.scss (Bulles-liens).
     nom     page interactive static/interactifs/<nom>/ : un clic l'agrandit en plein écran, par-dessus
             l'article (static/interactifs/_commun/plein-ecran.js)
     href    page visée par le lien (lien Markdown vers le .md, ou URL) : sans nom, la bulle mène à cette
@@ -30,13 +31,13 @@
 <a class="bulle-lien bulle-lien--{{ $dessin }}" href="{{ $href | safeURL }}"
 {{- with $url }} data-plein-ecran="{{ . }}" data-nom="{{ $nom }}" data-titre="{{ $titre }}" aria-haspopup="dialog"{{ end }}>
 <span class="bulle-lien__forme" aria-hidden="true">
-<span class="bulle-lien__halo"></span><span class="bulle-lien__halo bulle-lien__halo--2"></span>
 <span class="bulle-lien__image">{{ partial $gabarit . }}</span>
 </span>
 <span class="bulle-lien__texte">
+{{- if $url }}<span class="bulle-lien__type">Page interactive</span>{{ end }}
 <span class="bulle-lien__titre">{{ $titre | markdownify }}</span>
 {{- with .Get "texte" }}<span class="bulle-lien__resume">{{ . | markdownify }}</span>{{ end }}
-<span class="bulle-lien__action">{{ if $url }}Ouvrir en plein écran{{ else }}Ouvrir{{ end }}&nbsp;→</span>
+<span class="bulle-lien__action">{{ if $url }}Ouvrir en plein écran{{ else }}Ouvrir{{ end }}<svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></span>
 </span>
 </a>
 {{- /* pas d'espace après : les bulles voisines restent sur la même ligne */ -}}

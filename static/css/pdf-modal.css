@@ -1,17 +1,4 @@
-/* pdf-modal.css (copie pour static/css) */
-.pdf-modal-btn {
-  background: #2d6cdf;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.7em 1.5em;
-  font-size: 1.1em;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.pdf-modal-btn:hover {
-  background: #1a4fa0;
-}
+/* Fenêtre PDF (pdf-modal-btn, pdf-embed-page). Boutons : secondaires de la charte (color.button.*). */
 
 .pdf-modal-overlay {
   position: fixed;
@@ -77,7 +64,7 @@
   font-family: inherit;
 }
 .pdf-modal-close:hover {
-  color: #d00;
+  color: var(--charte-color-danger-text, #b91c1c);
 }
 .pdf-modal-footer {
   display: flex;
@@ -111,17 +98,22 @@
   font-variant-numeric: tabular-nums;
 }
 .pdf-modal-footer button {
-  min-width: 2.2em;
-  min-height: 2.2em;
-  background-color: transparent;
-  border: 1px solid var(--color-link, #2d6cdf);
-  color: var(--color-link, #2d6cdf);
-  border-radius: var(--border-radius, 6px);
-  padding: 0.2em 0.5em 0.3em 0.5em;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  background-color: var(--charte-color-button-secondary-background, #fff);
+  border: 1px solid var(--charte-color-button-secondary-border, #d5dae1);
+  color: var(--charte-color-button-secondary-text, #14171c);
+  border-radius: var(--charte-radius-md, 8px);
+  padding: 0.2em 0.6em;
   font-size: 1em;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color 0.15s, border-color 0.15s;
   font-family: inherit;
+}
+.pdf-modal-footer button:not(:disabled):hover {
+  background-color: var(--charte-color-button-secondary-hover, #f5f6f8);
+  border-color: var(--charte-color-button-secondary-border-hover, #c04e0f);
 }
 .pdf-canvas {
   width: 100%;
@@ -204,10 +196,6 @@ p:has(.pdf-btn-inline) {
   }
   .pdf-canvas {
     border-radius: 4px;
-  }
-  .pdf-modal-btn {
-    font-size: 1em;
-    padding: 0.6em 1em;
   }
   .pdf-modal-footer button {
     padding: 0.3em 0.8em 0.4em 0.8em;

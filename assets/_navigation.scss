@@ -90,10 +90,14 @@ body {
   max-width: var(--charte-size-content-max);
 }
 
-// ---------- Boutons ----------
+// ---------- Boutons (charte : color.button.*) ----------
+// Deux variantes pour tout le site. .bouton : l'action principale d'un bloc (orange foncé).
+// .bouton--second : les autres, et tous les boutons écrits dans le texte ({{< button >}}, bouton PDF,
+// lien class="book-btn"), qui reprennent la classe book-btn du thème.
 
 a.bouton,
-.bouton {
+.bouton,
+.markdown a.book-btn[href] {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -101,31 +105,62 @@ a.bouton,
   gap: var(--charte-space-sm);
   box-sizing: border-box;
   min-height: var(--charte-size-target);
-  padding: 0 var(--charte-space-lg);
-  border: var(--charte-border-width) solid var(--charte-color-primary-strong);
+  padding: var(--charte-space-xs) var(--charte-space-lg);
+  border: var(--charte-border-width) solid var(--charte-color-button-primary-background);
   border-radius: var(--charte-radius-md);
-  background: var(--charte-color-primary-strong);
-  color: var(--charte-color-text-on-primary);
+  background: var(--charte-color-button-primary-background);
+  color: var(--charte-color-button-primary-text);
+  font-family: inherit;
+  font-size: var(--charte-font-size-md);
   font-weight: var(--charte-font-weight-semibold);
+  line-height: var(--charte-font-line-height-tight);
+  text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--charte-motion-duration-fast) var(--charte-motion-easing-standard),
+    border-color var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
+
+  &:visited,
+  &:hover {
+    color: var(--charte-color-button-primary-text);
+    text-decoration: none;
+  }
 
   &:hover {
-    color: var(--charte-color-text-on-primary);
-    text-decoration: underline;
+    border-color: var(--charte-color-button-primary-hover);
+    background: var(--charte-color-button-primary-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--charte-color-focus);
+    outline-offset: 2px;
   }
 }
 
 a.bouton--second,
-.bouton--second {
-  border-color: var(--charte-color-border-strong);
-  background: var(--charte-color-background);
-  color: var(--charte-color-text);
+.bouton--second,
+.markdown a.book-btn[href] {
+  border-color: var(--charte-color-button-secondary-border);
+  background: var(--charte-color-button-secondary-background);
+  color: var(--charte-color-button-secondary-text);
+
+  &:visited,
+  &:hover {
+    color: var(--charte-color-button-secondary-text);
+  }
 
   &:hover {
-    border-color: var(--charte-color-link);
-    color: var(--charte-color-link);
+    border-color: var(--charte-color-button-secondary-border-hover);
+    background: var(--charte-color-button-secondary-hover);
   }
+}
+
+// Dans le texte : un peu d'air quand ils s'empilent, et retour à la ligne si le texte est long (mobile)
+.markdown a.book-btn[href] {
+  margin: var(--charte-space-xs) var(--charte-space-xs) var(--charte-space-xs) 0;
+  white-space: normal;
 }
 
 // ---------- En-tête du site ----------

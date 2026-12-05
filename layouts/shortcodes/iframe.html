@@ -1,7 +1,7 @@
 {{- $src := .Get "src" -}}
 {{- $height := .Get "height" | default "600px" -}}
 {{- $title := .Get "title" | default "Contenu intégré" -}}
-<iframe 
+<iframe class="cadre-integre"
   src="{{ $src }}" 
   style="width: 100%; height: {{ $height }};"
   title="{{ $title }}"
