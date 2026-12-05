@@ -148,5 +148,5 @@ classDef success fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#000;
 {{< /details >}}
 
 {{< hint type="success" >}}
-N'hésite pas à contacter ton syndicat pour toute question ou accompagnement !
+Si tu as un doute ou si tu veux être accompagné, contacte ton syndicat.
 {{< /hint >}}

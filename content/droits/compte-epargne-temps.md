@@ -102,5 +102,5 @@ Depuis le 1ᵉʳ janvier 2024, KUHN applique la convention collective de la mét
 {{< /details >}}
 
 {{< hint type="success" >}}
-N'hésite pas à contacter ton syndicat pour toute question ou accompagnement !
+Pour une question sur ton CET ou pour te faire accompagner, contacte ton syndicat.
 {{< /hint >}}

@@ -11,9 +11,7 @@ image: "/uploads/images/actus/greve.jpg"
 {{< image src="/uploads/images/actus/greve.jpg" alt="Grève !" title="Grève !" loading="lazy" >}}
 
 {{< hint type="info" >}}
-**Journée nationale de mobilisation intersyndicale**
-
-Le 18 septembre 2025, l'intersyndicale (CFDT, CGT, FO, CFE-CGC, CFTC, UNSA, FSU, Solidaires) appelle à la grève et à manifester **contre un projet de budget jugé brutal et injuste**.
+Le 18 septembre 2025, l'intersyndicale (CFDT, CGT, FO, CFE-CGC, CFTC, UNSA, FSU, Solidaires) appelle à une journée nationale de grève et de manifestations contre un projet de budget jugé brutal et injuste.
 {{< /hint >}}
 
 ## Les revendications
@@ -33,5 +31,5 @@ L'intersyndicale exige un budget fondé sur la justice sociale et fiscale, la re
 ## Comment exercer son droit de grève ?
 
 {{< hint type="success" >}}
-Pour tout savoir sur le droit de grève, consultez notre page dédiée : [Comment faire grève ?](/droits/greve)
+Le droit de grève est expliqué en détail sur notre page [Comment faire grève ?](/droits/greve).
 {{< /hint >}}

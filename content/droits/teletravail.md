@@ -128,5 +128,5 @@ Le CSE a été consulté le 11 mai 2022. La charte a été signée à Saverne le
 {{< /details >}}
 
 {{< hint type="success" >}}
-N'hésite pas à contacter ton syndicat pour toute question ou accompagnement !
+Pour une question sur la charte ou sur ton télétravail, ou pour te faire accompagner, contacte ton syndicat.
 {{< /hint >}}

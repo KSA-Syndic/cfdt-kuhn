@@ -11,7 +11,7 @@ tags:
 ---
 
 {{< hint type="info" >}}
-**Avenant du 10 juin 2024** – Les dernières améliorations concrètes de tes droits au quotidien.
+L'avenant du 10 juin 2024 améliore encore plusieurs de tes droits.
 {{< /hint >}}
 
 ### 1. Indemnisation maladie à 100 % plus longtemps

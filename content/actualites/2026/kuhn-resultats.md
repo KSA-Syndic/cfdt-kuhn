@@ -38,7 +38,7 @@ Pas besoin d'être comptable. Les mots soulignés s'expliquent d'un clic, et les
 * Les ventes ont bien chuté : −18 % en 2024 chez KUHN SAS, après le pic de 2023. Tout le secteur a suivi la même pente.
 * L'argument des 2,6 % mélange deux façons de compter. À méthode constante, la marge d'[EBITDA](#def-ebitda) passe de 9,2 % à 7,9 %, le niveau de 2018–2019.
 * KUHN SAS reste largement bénéficiaire (55,3 M€ en 2024, son troisième meilleur résultat depuis 2014), et 93 à 99 % du bénéfice remontent à l'actionnaire chaque année.
-* Sans précédent ? En 2009, les commandes du groupe KUHN avaient fondu de 40 % en un an ([voir 2009](#2009)). Aujourd'hui, elles sont reparties en 2025 et les ventes se stabilisent en 2026 ([voir 2025–2026](#2025-2026)).
+* Quant au « sans précédent » : en 2009, les commandes du groupe KUHN avaient fondu de 40 % en un an ([voir 2009](#2009)). Aujourd'hui, elles sont reparties en 2025 et les ventes se stabilisent en 2026 ([voir 2025–2026](#2025-2026)).
 {{< /hint >}}
 
 ### 1. Les ventes ont vraiment baissé, depuis un sommet {#activite}

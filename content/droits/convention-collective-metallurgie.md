@@ -147,5 +147,5 @@ Ta classe, ton forfait, ton ancienneté : le simulateur fait le compte à ta pla
 {{< button href="/outils/assistant-ia/" text="Assistant IA" >}}
 
 {{< hint type="success" >}}
-N'hésite pas à contacter ton syndicat pour toute question ou accompagnement !
+Et si tu préfères en parler à quelqu'un, ou te faire accompagner, contacte ton syndicat.
 {{< /hint >}}

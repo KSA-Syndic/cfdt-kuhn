@@ -11,9 +11,7 @@ image: "/uploads/images/actus/optimisation-sociale-cfdt.jpg"
 {{< image src="/uploads/images/actus/optimisation-sociale-cfdt.jpg" alt="Affiche de la CFDT : « Optimisation fiscale », avec le mot « fiscale » barré et remplacé par « sociale »" title="Optimisation sociale" loading="lazy" class="book-image--narrow" >}}
 
 {{< hint type="info" >}}
-**Jeudi 5 novembre 2026, grève et manifestations dans toute la France**
-
-La CFDT, la CGT, FO, l'UNSA et la FSU appellent les salariés du privé et du public, les jeunes et les retraités à faire grève et à manifester.
+Le jeudi 5 novembre 2026, la CFDT, la CGT, FO, l'UNSA et la FSU appellent à la grève et aux manifestations partout en France. L'appel s'adresse aux salariés du privé et du public, aux jeunes et aux retraités.
 {{< /hint >}}
 
 ## Pourquoi on se mobilise

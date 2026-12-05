@@ -12,7 +12,7 @@ bookToC: false
 ---
 
 {{< hint type="info" >}}
-Contestation de l'interprétation de la CCNM (Convention Collective Nationale de la Métallurgie) au tribunal.
+L'interprétation de la convention collective nationale de la métallurgie (CCNM) est contestée devant le tribunal.
 {{< /hint >}}
 
 ## La FGMM-CFDT affirme
