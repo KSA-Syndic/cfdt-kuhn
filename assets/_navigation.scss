@@ -633,7 +633,8 @@ a.marque,
 }
 
 // Cartes : tout le bloc mène à la page (lien étendu du titre)
-// Carte de la charte (1.3) : angles droits, ombre pleine décalée ; au survol elle se soulève
+// Carte de la charte (1.3) : angles droits, à plat ; au survol, contour orangé et ombre douce
+// (le détail .carte__plus s'ouvre dessous, la carte ne bouge donc pas)
 .carte {
   position: relative;
   display: flex;
@@ -644,14 +645,10 @@ a.marque,
   border: var(--charte-border-width) solid var(--charte-color-card-border);
   border-radius: var(--charte-radius-card);
   background: var(--charte-color-card-background);
-  box-shadow: var(--charte-shadow-card);
-  transition:
-    transform var(--charte-motion-duration-normal) var(--charte-motion-easing-standard),
-    box-shadow var(--charte-motion-duration-normal) var(--charte-motion-easing-standard);
+  transition: border-color var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 
   &:hover {
-    box-shadow: var(--charte-shadow-card-hover);
-    transform: translate(calc(-1 * var(--charte-card-lift)), calc(-1 * var(--charte-card-lift)));
+    border-color: var(--charte-color-card-border-hover);
   }
 
   &:focus-within {
@@ -721,6 +718,7 @@ a.marque,
     &:hover,
     &:focus-within {
       z-index: 2;
+      border-color: var(--charte-color-card-border-hover);
       box-shadow: var(--charte-shadow-card-hover);
     }
 
@@ -731,10 +729,9 @@ a.marque,
       right: calc(-1 * var(--charte-border-width));
       left: calc(-1 * var(--charte-border-width));
       padding: 0 var(--charte-space-lg) var(--charte-space-lg);
-      border: var(--charte-border-width) solid var(--charte-color-card-border);
+      border: var(--charte-border-width) solid var(--charte-color-card-border-hover);
       border-top: 0;
       background: var(--charte-color-card-background);
-      // même ombre décalée que la carte : le détail la prolonge vers le bas
       box-shadow: var(--charte-shadow-card-hover);
       clip-path: inset(0 -2rem -2rem);
       pointer-events: none;

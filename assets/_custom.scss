@@ -204,18 +204,15 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   flex-wrap: wrap;
   gap: var(--charte-card-gap);
   margin: 1rem 0;
-  // place de l'ombre décalée de la dernière carte
-  padding: 0 var(--charte-card-offset) var(--charte-card-offset) 0;
 }
 
-// Cartes (charte 1.3 : color.card.*, radius.card, shadow.card) : angles droits, ombre pleine décalée
+// Cartes (charte 1.3 : color.card.*, radius.card) : angles droits, à plat
 .carte-kuhn {
   flex: 1 1 12rem;
   padding: var(--charte-space-md);
   border: var(--charte-border-width) solid var(--charte-color-card-border);
   border-radius: var(--charte-radius-card);
   background: var(--charte-color-card-background);
-  box-shadow: var(--charte-shadow-card);
 }
 
 .carte-kuhn__titre,
@@ -316,13 +313,12 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   border-radius: var(--charte-radius-hint);
 }
 
-// Cartes {{< card >}} (charte 1.3) : angles droits sur une ombre pleine décalée, comme cfdt.fr ; une
-// carte-lien se soulève au survol
+// Cartes {{< card >}} (charte 1.3) : angles droits, à plat ; une carte-lien monte légèrement au
+// survol, contour orangé et ombre douce
 .markdown .book-card {
   border-color: var(--charte-color-card-border);
   border-radius: var(--charte-radius-card);
   background: var(--charte-color-card-background);
-  box-shadow: var(--charte-shadow-card);
   overflow: visible;
 
   > a[href]:hover {
@@ -334,17 +330,14 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
 .markdown .book-card:has(.markdown-inner > :first-child a[href]:not(.anchor)) {
   transition:
     transform var(--charte-motion-duration-normal) var(--charte-motion-easing-standard),
-    box-shadow var(--charte-motion-duration-normal) var(--charte-motion-easing-standard);
+    box-shadow var(--charte-motion-duration-normal) var(--charte-motion-easing-standard),
+    border-color var(--charte-motion-duration-normal) var(--charte-motion-easing-standard);
 
   &:hover {
-    transform: translate(calc(-1 * var(--charte-card-lift)), calc(-1 * var(--charte-card-lift)));
+    border-color: var(--charte-color-card-border-hover);
     box-shadow: var(--charte-shadow-card-hover);
+    transform: translateY(calc(-1 * var(--charte-card-lift)));
   }
-}
-
-.markdown .book-columns {
-  // place de l'ombre décalée des cartes
-  padding: 0 var(--charte-card-offset) var(--charte-card-offset) 0;
 }
 
 // Cartes posées directement dans {{% columns %}}, sans liste : Tina ne sait pas garder une carte
@@ -395,7 +388,6 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   border: var(--charte-border-width) solid var(--charte-color-card-border);
   border-radius: var(--charte-radius-card);
   background: var(--charte-color-card-background);
-  box-shadow: var(--charte-shadow-card);
   text-align: left;
   text-decoration: none;
   transition:
@@ -407,12 +399,13 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
     margin-right: 0;
   }
 
-  // carte de la charte : elle se soulève, son ombre décalée s'allonge
+  // carte de la charte : contour orangé, ombre douce, légère montée
   &:hover,
   &:focus-visible {
+    border-color: var(--charte-color-card-border-hover);
     box-shadow: var(--charte-shadow-card-hover);
     text-decoration: none;
-    transform: translate(calc(-1 * var(--charte-card-lift)), calc(-1 * var(--charte-card-lift)));
+    transform: translateY(calc(-1 * var(--charte-card-lift)));
   }
 
   &:focus {
