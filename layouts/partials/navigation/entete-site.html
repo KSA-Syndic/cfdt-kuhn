@@ -1,0 +1,62 @@
+{{- /* En-tête du site, collé en haut. Ordinateur : marque, rubriques, recherche, bouton « Nous contacter ».
+       Mobile (sous 56rem) : marque, loupe et menu, deux <details> qui s'ouvrent sans JS ; la loupe
+       affiche le même champ de recherche (la règle .m-loupe[open] ~ .recherche, dans _navigation.scss).
+       La recherche reste celle de hugo-book (assets/search.js) : mêmes id que docs/search.html. */ -}}
+{{- $courante := . -}}
+{{- $rubriques := partial "navigation/rubriques.html" . -}}
+{{- $contact := site.GetPage "/contact" -}}
+<header class="entete-site">
+  <div class="conteneur entete-site__in">
+    <a class="marque" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+      <img src="{{ "favicon.svg" | relURL }}" alt="" width="40" height="40">CFDT KUHN
+    </a>
+
+    <nav class="nav-principale" aria-label="Rubriques">
+      <ul>
+        {{- range $rubriques }}
+        {{- $ici := partial "navigation/ici.html" (dict "Lien" . "Courante" $courante) }}
+        <li><a href="{{ .RelPermalink }}"{{ with $ici }} aria-current="{{ . }}"{{ end }}>{{ partial "navigation/libelle.html" . }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    {{- if default true site.Params.BookSearch }}
+    <details class="m-loupe">
+      <summary><svg class="icone" aria-hidden="true"><use href="#i-loupe"/></svg><span class="visuellement-cache">Rechercher</span></summary>
+    </details>
+    <form class="recherche" role="search" action="#" onsubmit="return false">
+      <label class="visuellement-cache" for="book-search-input">Rechercher sur le site</label>
+      <svg class="icone" aria-hidden="true"><use href="#i-loupe"/></svg>
+      <input id="book-search-input" type="search" placeholder="Rechercher sur le site" autocomplete="off" maxlength="64" data-hotkeys="s/">
+      <ul id="book-search-results" aria-live="polite"></ul>
+    </form>
+    {{- end }}
+
+    {{- with $contact }}
+    <a class="bouton entete-site__contact" href="{{ .RelPermalink }}">Nous contacter</a>
+    {{- end }}
+
+    <details class="m-menu">
+      <summary>
+        <svg class="icone ferme" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icone ouvert" aria-hidden="true"><use href="#i-croix"/></svg>
+        Menu
+      </summary>
+      <div class="m-panneau">
+        <nav class="m-nav" aria-label="Rubriques (menu mobile)">
+          <ul>
+            <li><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Accueil <svg class="icone" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            {{- range $rubriques }}
+            {{- $ici := partial "navigation/ici.html" (dict "Lien" . "Courante" $courante) }}
+            <li><a href="{{ .RelPermalink }}"{{ with $ici }} aria-current="{{ . }}"{{ end }}>{{ partial "navigation/libelle.html" . }} <svg class="icone" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            {{- end }}
+          </ul>
+          {{- with $contact }}
+          <a class="bouton" href="{{ .RelPermalink }}">Nous contacter</a>
+          {{- end }}
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+{{- /**/ -}}

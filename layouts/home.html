@@ -1,0 +1,75 @@
+{{- /* Accueil : le bloc {{% hero %}} de content/_index.md (modifiable dans Tina) sur un bandeau
+       orange pâle, les 3 dernières actualités, les accès rapides « Mes droits » et « Outils », puis
+       la suite du texte de _index.md. Les cartes et les tuiles se calculent toutes seules. */ -}}
+{{ define "main" }}
+{{- $contenu := .Content }}
+{{- $hero := "" }}
+{{- /* Le hero est le premier <div class="book-hero"> du texte ; on ne le sépare que s'il ne contient
+       pas d'autre <div> (sinon, tout le texte reste en haut, sans risque de le couper). */}}
+{{- with index (findRE `(?s)<div class="book-hero">.*?</div>` $contenu 1) 0 }}
+  {{- if eq (len (findRE `<div` .)) 1 }}
+    {{- $hero = . }}
+    {{- $contenu = replace $contenu . "" }}
+  {{- end }}
+{{- end }}
+{{- $actus := site.GetPage "/actualites" }}
+{{- $droits := site.GetPage "/droits" }}
+{{- $outils := site.GetPage "/outils" }}
+
+<div class="accueil">
+  {{- with $hero }}
+  <div class="bandeau-hero">
+    <div class="conteneur">
+      <div class="markdown">{{ . | safeHTML }}</div>
+      <div class="hero__actions">
+        {{- with $actus }}<a class="bouton" href="{{ .RelPermalink }}">Lire les actualités</a>{{ end }}
+        {{- with $droits }}<a class="bouton bouton--second" href="{{ .RelPermalink }}">Connaître mes droits</a>{{ end }}
+      </div>
+    </div>
+  </div>
+  {{- end }}
+
+  <div class="conteneur">
+    {{- with $actus }}
+    {{- with first 3 (partial "navigation/pages-rubrique.html" .).ByDate.Reverse }}
+    <section class="bloc" aria-labelledby="titre-dernieres">
+      <div class="bloc__tete">
+        <h2 class="titre-bloc" id="titre-dernieres">Dernières actualités</h2>
+        <a class="lien-fleche" href="{{ $actus.RelPermalink }}">Toutes les actualités <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      </div>
+      <ul class="grille-cartes">
+        {{- range . }}
+        <li>{{ partial "navigation/carte.html" (dict "Page" . "Etiquettes" (first 3 (.Params.tags | default slice))) }}</li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+    {{- end }}
+
+    <section class="bloc acces" aria-label="Accès rapides">
+      {{- range $i, $rubrique := slice $droits $outils }}
+      {{- with $rubrique }}
+      {{- $pages := partial "navigation/pages-rubrique.html" . }}
+      <div class="acces__rubrique{{ if eq $i 0 }} acces__rubrique--large{{ end }}">
+        <h2 class="titre-bloc"><a href="{{ .RelPermalink }}">{{ partial "navigation/libelle.html" . }}</a></h2>
+        {{- $intro := .Content | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+        {{- with findRE `^.+?[.!?…](\s|$)` $intro 1 }}{{ $intro = index . 0 }}{{ end }}
+        {{- with $intro }}<p class="acces__intro">{{ . }}</p>{{ end }}
+        <ul class="tuiles{{ if ne $i 0 }} tuiles--1{{ end }}">
+          {{- range $pages }}
+          <li>{{ partial "navigation/tuile.html" . }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+      {{- end }}
+    </section>
+
+    {{- with strings.TrimSpace $contenu }}
+    <section class="bloc accueil__suite markdown colonne-lecture">
+      {{ . | safeHTML }}
+    </section>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

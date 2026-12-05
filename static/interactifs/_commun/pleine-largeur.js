@@ -1,12 +1,10 @@
-/* pleine-largeur.js — côté article. Élargit l'article qui contient .full-width-post (shortcode
-   {{< interactif … pleine-largeur="true" >}}) à toute la largeur, en suivant le menu de hugo-book.
+/* pleine-largeur.js — côté article. Élargit la fiche qui contient .full-width-post (shortcode
+   {{< interactif … pleine-largeur="true" >}}) à toute la largeur de l'écran.
    Repris de l'ancien static/js/full-width-post.js. Styles : assets/_custom.scss. */
 (function () {
   'use strict';
 
   var root = document.documentElement;
-  // Aligné sur $mobile-breakpoint du thème hugo-book (56rem)
-  var mqMenu = window.matchMedia('(min-width: 56rem)');
 
   function durationMs() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
@@ -21,19 +19,8 @@
     return !!document.querySelector('.full-width-post');
   }
 
-  function syncMenuContext() {
-    if (!root.classList.contains('full-width-post')) return;
-    var ctl = document.getElementById('menu-control');
-    var inFlow = mqMenu.matches;
-    root.classList.toggle('full-width-post-menu-in-flow', inFlow);
-    root.classList.toggle('full-width-post-menu-drawer', !inFlow && !!(ctl && ctl.checked));
-    root.style.setProperty('--full-width-post-menu-w', inFlow ? '16rem' : '0px');
-    window.dispatchEvent(new Event('full-width-post-menu-context'));
-  }
-
   function expand() {
     root.classList.add('full-width-post-expanded');
-    syncMenuContext();
   }
 
   function collapse() {
@@ -42,20 +29,12 @@
 
   if (!hasFullWidthPost()) {
     collapse();
-    root.classList.remove('full-width-post', 'full-width-post-menu-in-flow', 'full-width-post-menu-drawer');
-    root.style.removeProperty('--full-width-post-menu-w');
+    root.classList.remove('full-width-post');
     return;
   }
 
   root.classList.add('full-width-post');
-  syncMenuContext();
   requestAnimationFrame(expand);
-
-  var menuCtl = document.getElementById('menu-control');
-  if (menuCtl) menuCtl.addEventListener('change', syncMenuContext);
-  if (mqMenu.addEventListener) mqMenu.addEventListener('change', syncMenuContext);
-  else mqMenu.addListener(syncMenuContext);
-  window.addEventListener('resize', syncMenuContext, { passive: true });
 
   document.addEventListener(
     'click',

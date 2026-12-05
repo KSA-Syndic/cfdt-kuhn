@@ -1,0 +1,14 @@
+{{- /* Résumé d'une page en texte simple, pour les cartes et les tuiles : sa description si elle en a
+       une (champ « Résumé » dans Tina), sinon le début du texte, sans titres, encadrés ni images.
+       Une page qui intègre une page interactive ({{< interactif >}}) n'a que sa description : son
+       extrait contiendrait l'iframe. Un paragraphe tout en gras sert de titre : il est retiré aussi.
+       Paramètres : Page ; Longueur (256 caractères par défaut). */ -}}
+{{- $page := .Page -}}
+{{- $texte := "" -}}
+{{- if $page.Description -}}
+  {{- $texte = $page.Description -}}
+{{- else if not (findRE `\{\{[<%]\s*interactif\s` $page.RawContent 1) -}}
+  {{- $html := $page.Summary | replaceRE `(?s)<h[1-6][^>]*>.*?</h[1-6]>` " " | replaceRE `<p><strong>[^<]*</strong></p>` " " | replaceRE `</(p|li|div|blockquote|td|th)>` "$0 " -}}
+  {{- $texte = $html | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- end -}}
+{{- return (truncate (.Longueur | default 256) $texte) -}}

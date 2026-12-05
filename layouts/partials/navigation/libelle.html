@@ -1,0 +1,8 @@
+{{- /* Nom court d'une page dans la navigation (en-tête, pied de page, fil d'Ariane) : celui de
+       params.navigation.libelles dans hugo.toml s'il y en a un (droits → « Mes droits »), sinon
+       son titre. La clé est le nom du fichier ou du dossier, ou « tags » pour la page des sujets. */ -}}
+{{- $cle := "" -}}
+{{- if eq .Kind "taxonomy" }}{{ $cle = .Data.Plural }}{{ else if .File }}{{ $cle = .File.ContentBaseName }}{{ end -}}
+{{- $libelle := "" -}}
+{{- with $cle }}{{ with site.Params.navigation.libelles }}{{ $libelle = index . $cle }}{{ end }}{{ end -}}
+{{- return (or $libelle (partial "docs/title" .)) -}}

@@ -1,0 +1,32 @@
+{{- /* Pastilles des sujets, au-dessus de la liste des actualités et sur les pages de sujet : « Tout »
+       (la liste des actualités), puis les sujets les plus utilisés par les actualités publiées, qui
+       mènent à leur page /tags/<sujet>/. Tous ceux qui servent au moins deux fois (8 au plus) ; s'il y
+       en a moins de 6, on complète avec ceux des articles les plus récents. Calculées à chaque
+       compilation, rien à tenir à jour. Paramètre : la page en cours (pastille active). */ -}}
+{{- $courante := . -}}
+{{- with site.GetPage "/actualites" }}
+{{- $actus := partial "navigation/pages-rubrique.html" . -}}
+{{- $sujets := slice -}}
+{{- $frequents := 0 -}}
+{{- range site.Taxonomies.tags.ByCount -}}
+  {{- $terme := .Page -}}
+  {{- with intersect .Pages $actus -}}
+    {{- $n := len . -}}
+    {{- if ge $n 2 }}{{ $frequents = add $frequents 1 }}{{ end -}}
+    {{- /* rang : d'abord le nombre d'articles, puis la date du plus récent */ -}}
+    {{- $rang := add (mul $n 10000000000) (index .ByDate.Reverse 0).Date.Unix -}}
+    {{- $sujets = $sujets | append (dict "rang" $rang "page" $terme) -}}
+  {{- end -}}
+{{- end -}}
+{{- $sujets = first (int (math.Min 8 (math.Max 6 $frequents))) (sort $sujets "rang" "desc") -}}
+<nav class="filtres" aria-label="Sujets des actualités">
+  <p class="filtres__titre" aria-hidden="true">Sujets</p>
+  <ul>
+    <li><a class="pastille" href="{{ .RelPermalink }}"{{ if eq $courante . }} aria-current="page"{{ end }}>Tout</a></li>
+    {{- range $sujets }}
+    <li><a class="pastille" href="{{ .page.RelPermalink }}"{{ if eq $courante .page }} aria-current="page"{{ end }}>{{ .page.LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}
+{{- /**/ -}}

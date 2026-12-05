@@ -1,22 +1,24 @@
-{{- /* En-tête d'une page : la rubrique où l'on se trouve (lien vers sa liste), la date pour une
-       actualité, puis le titre. Les fiches droits et les outils n'avaient pas de titre affiché. */ -}}
+{{- /* En-tête d'une fiche (Droits, Outils, actualités, Documents) : le titre, puis la date et les
+       sujets. Une actualité (rubrique chronologique) montre sa date de publication ; les autres pages,
+       la date de leur dernière modification (.Lastmod, tirée de git : enableGitInfo). Chaque sujet
+       mène à sa page /tags/<sujet>/. Recopié dans l'aperçu Tina (assets/apercu/index.jsx, Entete). */ -}}
 {{- $rubrique := partial "navigation/rubrique.html" . -}}
-<header class="entete-page">
-  {{- with $rubrique }}
-  <p class="entete-page__rubrique">
-    <a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a>
-    {{- if .Params.chronologique }}<span aria-hidden="true"> · </span>{{ partial "navigation/date.html" $ }}{{ end }}
-  </p>
-  {{- end }}
+{{- $chrono := and $rubrique $rubrique.Params.chronologique -}}
+<header class="fiche__tete">
   <h1>{{ partial "docs/title" . }}</h1>
-  {{- if and $rubrique $rubrique.Params.chronologique }}
-  {{- range $taxonomie, $_ := site.Taxonomies }}
-  {{- with $termes := $.GetTerms $taxonomie }}
-  <p class="entete-page__mots text-small">
-    {{- range $n, $terme := $termes }}{{ if $n }}, {{ end }}<a href="{{ $terme.RelPermalink }}">{{ $terme.Title }}</a>{{ end -}}
-  </p>
-  {{- end }}
-  {{- end }}
-  {{- end }}
+  <div class="fiche__meta">
+    {{- if $chrono }}
+    <p class="fiche__date">Publié le {{ partial "navigation/date.html" . }}</p>
+    {{- else if not .Lastmod.IsZero }}
+    <p class="fiche__date">Mis à jour le {{ partial "navigation/date.html" (dict "Date" .Lastmod) }}</p>
+    {{- end }}
+    {{- with .GetTerms "tags" }}
+    <ul class="etiquettes etiquettes--liens" aria-label="Sujets">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}"><span>{{ .LinkTitle }}</span></a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
 </header>
 {{- /**/ -}}

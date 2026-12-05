@@ -1,0 +1,14 @@
+{{- /* Tuile d'accès rapide (accueil, page d'une rubrique) : titre en lien étendu, puis la première
+       phrase du résumé (au moins 50 caractères, pour ne pas s'arrêter à une question d'accroche). */ -}}
+{{- $texte := partial "navigation/resume.html" (dict "Page" . "Longueur" 400) -}}
+{{- with findRE `^.{50,}?[.!?…](\s|$)` $texte 1 }}{{ $texte = index . 0 | strings.TrimSpace }}{{ end -}}
+<div class="tuile">
+  <div>
+    <h3><a class="lien-etendu" href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a></h3>
+    {{- with $texte }}
+    <p>{{ . | truncate 140 }}</p>
+    {{- end }}
+  </div>
+  <svg class="icone" aria-hidden="true"><use href="#i-chevron"/></svg>
+</div>
+{{- /**/ -}}

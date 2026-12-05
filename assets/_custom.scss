@@ -12,106 +12,54 @@ code, kbd, samp, pre {
   font-family: var(--charte-font-family-mono);
 }
 
-// Articles pleine largeur dans hugo-book ({{< interactif … pleine-largeur="true" >}})
+
+// Coque du site (en-tête, pied de page, accueil, listes, fiches) : fichier séparé
+@import "navigation";
+
+// ---------- Articles pleine largeur : {{< interactif … pleine-largeur="true" >}} ----------
+// static/interactifs/_commun/pleine-largeur.js pose html.full-width-post, puis
+// html.full-width-post-expanded : la fiche (layouts/partials/fiche.html) perd sa colonne de droite
+// et va d'un bord à l'autre de l'écran ; le texte garde une colonne de lecture centrée.
 
 :root {
   --full-width-post-dur: 0.65s;
   --full-width-post-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --full-width-post-menu-w: 0px; // posé par static/interactifs/_commun/pleine-largeur.js : 16rem si menu visible, 0 sinon
 }
 
 @view-transition {
   navigation: auto;
 }
 
-main.container.flex {
+.conteneur:has(.full-width-post) {
   transition:
     max-width var(--full-width-post-dur) var(--full-width-post-ease),
-    margin var(--full-width-post-dur) var(--full-width-post-ease),
-    width var(--full-width-post-dur) var(--full-width-post-ease);
+    padding var(--full-width-post-dur) var(--full-width-post-ease);
 }
 
-.book-page {
-  transition:
-    padding var(--full-width-post-dur) var(--full-width-post-ease),
-    background-color var(--full-width-post-dur) var(--full-width-post-ease),
-    color var(--full-width-post-dur) var(--full-width-post-ease);
-}
+html.full-width-post-expanded .conteneur:has(.full-width-post) {
+  max-width: 100%;
+  padding-inline: 0;
 
-// Container queries : breakpoints internes = largeur réelle de la colonne contenu
-html.full-width-post .book-page:has(.full-width-post) {
-  container-type: inline-size;
-  container-name: full-width-post;
-}
-
-html.full-width-post {
-  transition: background-color var(--full-width-post-dur) var(--full-width-post-ease);
-
-  body,
-  .book-menu,
-  .book-menu .book-menu-content,
-  .book-header {
-    transition:
-      background-color var(--full-width-post-dur) var(--full-width-post-ease),
-      color var(--full-width-post-dur) var(--full-width-post-ease);
-  }
-}
-
-// Menu latéral visible (desktop)
-html.full-width-post.full-width-post-menu-in-flow {
-  --full-width-post-menu-w: 16rem;
-}
-
-// État élargi : conteneur hugo-book en pleine largeur viewport (article immersif uniquement)
-html.full-width-post-expanded:has(.full-width-post) {
-  main.container.flex {
-    max-width: none;
-    margin: 0;
-    width: 100%;
+  .fiche {
+    display: block;
   }
 
-  .book-page:has(.full-width-post) {
-    position: relative;
-    flex: 1 1 auto;
-    min-width: 0;
-    width: 100%;
-    max-width: none;
-    padding: 0;
-
-    .book-article {
-      max-width: none;
-    }
-
-    .book-footer {
-      opacity: 0;
-      visibility: hidden;
-      max-height: 0;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transition:
-        opacity var(--full-width-post-dur) var(--full-width-post-ease),
-        visibility var(--full-width-post-dur) var(--full-width-post-ease),
-        max-height var(--full-width-post-dur) var(--full-width-post-ease);
-    }
-
-    .full-width-post {
-      overflow-x: clip;
-    }
+  .fiche__aside {
+    display: none;
   }
-}
 
-// Mobile : tiroir menu ouvert — le contenu reste pleine largeur (menu en overlay)
-html.full-width-post.full-width-post-menu-drawer .book-page:has(.full-width-post) {
-  z-index: 0;
-}
+  // (colonne de lecture centrée, comme une fiche ordinaire)
+  .page-tete,
+  .fiche__corps > :not(.fiche__texte),
+  .fiche__texte > :not(.interactif-pleine-largeur) {
+    box-sizing: border-box;
+    max-width: #{"min(var(--charte-size-content-max), calc(100% - 2 * var(--charte-space-md)))"};
+    margin-inline: auto;
+  }
 
-.book-page:has(.full-width-post) .book-footer {
-  transition:
-    opacity var(--full-width-post-dur) var(--full-width-post-ease),
-    visibility var(--full-width-post-dur) var(--full-width-post-ease),
-    max-height var(--full-width-post-dur) var(--full-width-post-ease);
+  .full-width-post {
+    overflow-x: clip;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -119,13 +67,7 @@ html.full-width-post.full-width-post-menu-drawer .book-page:has(.full-width-post
     --full-width-post-dur: 0.01ms;
   }
 
-  main.container.flex,
-  .book-page,
-  html.full-width-post,
-  html.full-width-post body,
-  html.full-width-post .book-menu,
-  html.full-width-post .book-menu .book-menu-content,
-  html.full-width-post .book-header {
+  .conteneur:has(.full-width-post) {
     transition: none !important;
   }
 }
@@ -143,39 +85,6 @@ html.full-width-post.full-width-post-menu-drawer .book-page:has(.full-width-post
   max-width: none;
 }
 
-// Aligné sur $mobile-breakpoint du thème hugo-book (56rem)
-$book-chrome-padding: 1rem;
-$book-mobile-breakpoint: 56rem;
-
-// Liste actualités : plus de colonne ToC → conserver des marges latérales confortables
-.book-kind-section.book-type-posts .book-page:not(:has(.full-width-post)) {
-  @media screen and (min-width: $book-mobile-breakpoint) {
-    padding-inline: 1.5rem;
-  }
-}
-
-// En-tête mobile hugo-book : marges indépendantes quand .book-page n'a plus de padding
-@media screen and (max-width: $book-mobile-breakpoint) {
-  .book-page:not(:has(.full-width-post)) > .book-header {
-    box-sizing: border-box;
-    margin-inline: calc(-1 * #{$book-chrome-padding});
-    margin-top: calc(-1 * #{$book-chrome-padding});
-    padding-inline: $book-chrome-padding;
-    padding-top: #{"max(#{$book-chrome-padding}, env(safe-area-inset-top, 0px))"};
-    padding-bottom: 0.75rem;
-    margin-bottom: calc(#{$book-chrome-padding} - 0.75rem);
-    border-bottom: 1px solid var(--gray-200);
-  }
-
-  html.full-width-post-expanded .book-page:has(.full-width-post) > .book-header {
-    box-sizing: border-box;
-    margin: 0;
-    padding: #{"max(#{$book-chrome-padding}, env(safe-area-inset-top, 0px))"} $book-chrome-padding 0.75rem;
-    border-bottom: 1px solid var(--charte-color-border-inverse);
-    position: relative;
-    z-index: 130;
-  }
-}
 
 // ---------- Pages interactives : {{< interactif >}} (docs/pages-interactives.md) ----------
 
@@ -196,7 +105,7 @@ $book-mobile-breakpoint: 56rem;
   border-radius: var(--border-radius);
 }
 
-// Mode « ecran » : l'écran entier sous l'en-tête de hugo-book (--interactif-entete posé par integration.js)
+// Mode « ecran » : l'écran entier sous l'en-tête collé du site (--interactif-entete posé par integration.js)
 .interactif--ecran iframe {
   height: calc(100vh - var(--interactif-entete, 0px));
   height: calc(100svh - var(--interactif-entete, 0px));
@@ -207,13 +116,6 @@ $book-mobile-breakpoint: 56rem;
   margin: 0;
 }
 
-// (colonne de lecture centrée, comme un article ordinaire)
-html.full-width-post-expanded .book-page:has(.interactif-pleine-largeur) .book-article > :not(.interactif-pleine-largeur) {
-  box-sizing: border-box;
-  max-width: 54rem;
-  margin-inline: auto;
-  padding-inline: 1rem;
-}
 
 // ---------- Tableaux de chiffres KUHN : {{< tableau-kuhn >}} ----------
 
@@ -726,97 +628,7 @@ html.plein-ecran-actif {
   }
 }
 
-// ---------- Navigation : menu par rubrique, en-tête de page, bas de page (layouts/partials/navigation/) ----------
-
-// Menu latéral : un bloc par rubrique, son titre en petites capitales au-dessus de ses pages
-.book-menu .menu-site {
-  > li {
-    margin-bottom: $padding-8;
-  }
-
-  .menu-site__rubrique {
-    margin-top: $padding-16;
-    padding-top: $padding-8;
-    border-top: 1px solid var(--gray-200);
-
-    > ul {
-      padding-inline-start: 0;
-    }
-
-    ul a {
-      padding: 0.35em 0 0.35em 0.75em;
-      border-inline-start: 2px solid var(--gray-200);
-    }
-
-    ul a.active {
-      border-inline-start-color: var(--color-link);
-      font-weight: 600;
-    }
-  }
-
-  // rubrique de la page ouverte : son titre prend la couleur des liens actifs
-  .menu-site__rubrique--ici > .menu-site__titre {
-    color: var(--color-link);
-  }
-
-  .menu-site__titre {
-    font-size: var(--font-size-smallest);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  // année des actualités : simple repère, les articles de l'année en dessous
-  .menu-site__annee {
-    > span {
-      display: block;
-      margin-top: $padding-4;
-      font-size: var(--font-size-smallest);
-      opacity: 0.7;
-    }
-
-    > ul {
-      padding-inline-start: 0;
-    }
-  }
-
-  .menu-site__plus {
-    font-style: italic;
-  }
-
-  .menu-site__rubrique + .menu-site__page {
-    margin-top: $padding-16;
-    padding-top: $padding-8;
-    border-top: 1px solid var(--gray-200);
-  }
-}
-
-// En-tête de page : « Actualités · 25 octobre 2026 » au-dessus du titre
-.entete-page {
-  margin-bottom: $padding-16;
-
-  h1 {
-    margin-top: 0;
-  }
-
-  .entete-page__rubrique {
-    margin: 0 0 $padding-4;
-    font-size: var(--font-size-smaller);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-
-    time {
-      font-weight: 400;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-  }
-
-  .entete-page__mots {
-    margin: 0;
-  }
-}
+// ---------- Bas de fiche : layouts/partials/navigation/voisins.html ----------
 
 // Bas de page : article d'avant à gauche, article d'après à droite
 .voisins {
@@ -874,92 +686,4 @@ html.plein-ecran-actif {
     opacity: 0.7;
   }
 
-}
-
-// Liste des actualités : une seule année visible, celle de l'ancre (#annee-2025) ou la plus récente
-.actus-annees:has(.actus-annee:target) .actus-annee:not(:target),
-.actus-annees:not(:has(.actus-annee:target)) .actus-annee:not(:first-child) {
-  display: none;
-}
-
-.actus-annee {
-  scroll-margin-top: $padding-16;
-}
-
-.actus-annee__titre {
-  margin: $padding-16 * 2 0 $padding-16;
-  padding-bottom: $padding-4;
-  border-bottom: 2px solid var(--gray-200);
-}
-
-// sous la liste : « ← 2025 » à gauche, « 2027 → » à droite
-.actus-annee__nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas: "avant apres";
-  gap: $padding-16;
-  margin-top: $padding-16 * 2;
-}
-
-a.actus-annee__lien {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 $padding-16;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
-  font-weight: 600;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--gray-100);
-    text-decoration: none;
-  }
-}
-
-.actus-annee__lien--avant {
-  grid-area: avant;
-  justify-self: start;
-}
-
-.actus-annee__lien--apres {
-  grid-area: apres;
-  justify-self: end;
-}
-
-// ---------- Listes de pages : layouts/partials/navigation/item-liste.html ----------
-// Actualités, Droits, Outils, mots-clés : titre en lien, extrait, un trait entre deux pages
-.liste-pages {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.liste-pages__item {
-  padding: $padding-16 0;
-  border-bottom: 1px solid var(--gray-200);
-
-  > p {
-    margin: $padding-4 0 0;
-    line-height: 1.6;
-  }
-}
-
-.liste-pages__haut {
-  margin: 0 0 $padding-4;
-  font-size: var(--font-size-smaller);
-  opacity: 0.75;
-}
-
-.liste-pages__rubrique {
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.liste-pages__titre {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.4;
 }

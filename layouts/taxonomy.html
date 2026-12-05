@@ -1,0 +1,14 @@
+{{- /* Page de tous les sujets (/tags/) : un lien par sujet, avec le nombre de pages. */ -}}
+{{ define "main" }}
+<div class="conteneur">
+  <div class="page-tete">
+    {{ partial "navigation/ariane.html" . }}
+    <h1>{{ partial "navigation/libelle.html" . }}</h1>
+  </div>
+  <ul class="nuage-sujets">
+    {{- range .Pages.ByTitle }}
+    <li><a class="pastille" href="{{ .RelPermalink }}">{{ .LinkTitle }} <span class="nuage-sujets__n">{{ len .Pages }}</span></a></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

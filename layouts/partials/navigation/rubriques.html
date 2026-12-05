@@ -1,0 +1,8 @@
+{{- /* Rubriques de l'en-tête et du pied de page : les sections et les pages seules du premier niveau
+       (Actualités, Droits, Outils, Documents, Contact), dans l'ordre de leur weight. Les pages cachées
+       (bookHidden, /apercu/) n'y sont pas. */ -}}
+{{- $rubriques := slice -}}
+{{- range where site.Home.Pages "Params.bookHidden" "ne" true -}}
+  {{- if or .IsSection (and .IsPage .Content) }}{{ $rubriques = $rubriques | append . }}{{ end -}}
+{{- end -}}
+{{- return $rubriques -}}

@@ -1,0 +1,5 @@
+{{- /* Valeur d'aria-current d'un lien de rubrique : « page » sur la page de la rubrique elle-même,
+       « true » sur une page qu'elle contient, rien ailleurs. Paramètres : Lien, Courante. */ -}}
+{{- $etat := "" -}}
+{{- if eq .Lien .Courante }}{{ $etat = "page" }}{{ else if .Lien.IsAncestor .Courante }}{{ $etat = "true" }}{{ end -}}
+{{- return $etat -}}

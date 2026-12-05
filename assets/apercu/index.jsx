@@ -16,81 +16,97 @@ const CHAMPS = {
   page_contact: "title date body",
 };
 
-// Disposition de chaque collection, reprise des gabarits Hugo (layouts/posts, layouts/docs, accueil)
+// Disposition de chaque collection, reprise des gabarits Hugo : l'accueil (layouts/home.html) ou
+// une fiche (layouts/partials/fiche.html, pour les actualités, les droits, les outils et les pages seules)
 const DISPOSITION = {
   page_accueil: "accueil",
-  mon_actualite: "article",
-  page_documents: "article",
-  page_contact: "article",
+  mon_actualite: "fiche",
+  page_documents: "fiche",
+  page_contact: "fiche",
   mes_droits: "fiche",
   mes_outils: "fiche",
 };
 
 const reglages = JSON.parse(document.getElementById("apercu-reglages").textContent);
 
-// En-tête de page : layouts/partials/navigation/entete.html
-function Entete({ collection, page }) {
+// Adresse d'un sujet, comme Hugo (urlize) : /tags/temps-de-travail/
+const urlSujet = (tag) => `/tags/${encodeURIComponent(tag.toLowerCase().trim().replace(/\s+/g, "-"))}/`;
+
+// Fil d'Ariane : layouts/partials/navigation/ariane.html
+function Ariane({ collection, page }) {
   const rubrique = reglages.rubriques[collection];
   return (
-    <header className="entete-page">
-      {rubrique && (
-        <p className="entete-page__rubrique">
-          <a href={rubrique.url}>{rubrique.titre}</a>
-          {rubrique.chronologique && page.date && (
-            <>
-              <span aria-hidden="true"> · </span>
-              <DatePage valeur={page.date} />
-            </>
-          )}
-        </p>
-      )}
+    <nav className="ariane" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/">Accueil</a></li>
+        {rubrique && <li><a href={rubrique.url}>{rubrique.libelle}</a></li>}
+        <li aria-current="page">{page.title}</li>
+      </ol>
+    </nav>
+  );
+}
+
+// En-tête de fiche : layouts/partials/navigation/entete.html. Hors actualités, la date est celle de
+// la dernière modification : celle de l'enregistrement en cours, donc aujourd'hui.
+function Entete({ collection, page }) {
+  const rubrique = reglages.rubriques[collection];
+  const chrono = rubrique?.chronologique;
+  return (
+    <header className="fiche__tete">
       <h1>{page.title}</h1>
-      {rubrique?.chronologique && page.tags?.length > 0 && (
-        <p className="entete-page__mots text-small">
-          {page.tags.map((tag, n) => (
-            <span key={tag}>
-              {n > 0 && ", "}
-              <a href={`/tags/${encodeURIComponent(tag.toLowerCase())}/`}>{tag}</a>
-            </span>
-          ))}
-        </p>
-      )}
+      <div className="fiche__meta">
+        {chrono && page.date && (
+          <p className="fiche__date">Publié le <DatePage valeur={page.date} /></p>
+        )}
+        {!chrono && (
+          <p className="fiche__date">Mis à jour le <DatePage valeur={new Date().toISOString()} /></p>
+        )}
+        {page.tags?.length > 0 && (
+          <ul className="etiquettes etiquettes--liens" aria-label="Sujets">
+            {page.tags.map((tag) => (
+              <li key={tag}><a href={urlSujet(tag)}><span>{tag}</span></a></li>
+            ))}
+          </ul>
+        )}
+      </div>
     </header>
   );
 }
 
 function Page({ collection, page }) {
-  const disposition = DISPOSITION[collection];
-  if (disposition === "accueil") {
+  if (DISPOSITION[collection] === "accueil") {
     return (
-      <article className="markdown book-article">
-        <Riche content={page.body} />
-      </article>
-    );
-  }
-  if (disposition === "article") {
-    return (
-      <article className="markdown book-post">
-        <Entete collection={collection} page={page} />
-        <div className="book-post-content markdown-inner">
-          <Riche content={page.body} />
+      <div className="accueil">
+        <div className="conteneur">
+          <article className="markdown accueil__suite">
+            <Riche content={page.body} />
+          </article>
         </div>
-      </article>
+      </div>
     );
   }
   return (
-    <article className="markdown book-article">
-      <Entete collection={collection} page={page} />
-      <Riche content={page.body} />
-    </article>
+    <div className="conteneur">
+      <div className="page-tete page-tete--fiche">
+        <Ariane collection={collection} page={page} />
+      </div>
+      <div className="fiche fiche--seule">
+        <div className="fiche__corps">
+          <Entete collection={collection} page={page} />
+          <article className="markdown fiche__texte">
+            <Riche content={page.body} />
+          </article>
+        </div>
+      </div>
+    </div>
   );
 }
 
 function Attente({ texte }) {
   return (
-    <article className="markdown book-article">
+    <div className="conteneur">
       <p className="apercu__attente">{texte}</p>
-    </article>
+    </div>
   );
 }
 

@@ -1,3 +1,4 @@
-{{- /* Date d'une page dans une balise <time> : « 25 octobre 2026 » (BookDateFormat). */ -}}
+{{- /* Date d'une page dans une balise <time> : « 25 octobre 2026 » (BookDateFormat).
+       Reçoit une page, ou un dict (dict "Date" .Lastmod) pour une autre date que la publication. */ -}}
 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "docs/date" (dict "Date" .Date "Format" site.Params.BookDateFormat) }}</time>
 {{- /**/ -}}

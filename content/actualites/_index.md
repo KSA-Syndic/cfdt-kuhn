@@ -8,6 +8,6 @@ weight: 1
 chronologique: true
 ---
 
-Ce qui se passe chez KUHN et dans la métallurgie, année par année.
+Ce qui se passe chez KUHN et dans la métallurgie.
 Pour tes droits au quotidien (CET, télétravail, grève…), va voir les [fiches droits](/droits/) :
 elles ne dépendent pas de l'actu.

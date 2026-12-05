@@ -1,6 +1,4 @@
+{{- /* Fiche Droits ou Outils (et les articles de type docs) : partials/fiche.html */ -}}
 {{ define "main" }}
-<article class="markdown book-article">
-  {{ partial "navigation/entete.html" . }}
-  {{- .Content -}}
-</article>
+{{ partial "fiche.html" . }}
 {{ end }}

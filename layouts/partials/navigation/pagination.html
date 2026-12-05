@@ -1,0 +1,26 @@
+{{- /* Pagination d'une liste (.Paginator, 10 par page : pagination.pagerSize dans hugo.toml) :
+       Précédent, numéros, Suivant, puis « Page 2 sur 3 ». Rien s'il n'y a qu'une page. */ -}}
+{{- $p := .Paginator -}}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pages-nav" aria-label="Pages de la liste">
+  {{- with $p.Prev }}
+  <a href="{{ .URL }}" rel="prev">Précédent</a>
+  {{- else }}
+  <span aria-disabled="true">Précédent</span>
+  {{- end }}
+  {{- range $p.Pagers }}
+  {{- if eq .PageNumber $p.PageNumber }}
+  <a href="{{ .URL }}" aria-current="page" aria-label="Page {{ .PageNumber }}">{{ .PageNumber }}</a>
+  {{- else }}
+  <a href="{{ .URL }}" aria-label="Page {{ .PageNumber }}">{{ .PageNumber }}</a>
+  {{- end }}
+  {{- end }}
+  {{- with $p.Next }}
+  <a href="{{ .URL }}" rel="next">Suivant</a>
+  {{- else }}
+  <span aria-disabled="true">Suivant</span>
+  {{- end }}
+  <p class="pages-nav__etat">Page {{ $p.PageNumber }} sur {{ $p.TotalPages }}</p>
+</nav>
+{{- end }}
+{{- /**/ -}}

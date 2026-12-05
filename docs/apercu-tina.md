@@ -32,7 +32,10 @@ Les iframes des pages interactives et les mots du glossaire sont branchés par `
 
 - Le bouton PDF ouvre le fichier dans un onglet (la fenêtre PDF n'est pas chargée).
 - Une page interactive en pleine largeur reste dans la colonne.
-- La table des matières et les liens « plus récent / plus ancien » ne sont pas affichés.
+- Une fiche n'a ni sommaire, ni encadré contact, ni liens « précédent / suivant », ni « À lire aussi ».
+  Sa date « Mis à jour le » est celle du jour (celle qu'aura la page une fois enregistrée).
+- L'accueil montre le texte de la page seulement : les dernières actualités et les tuiles
+  « Mes droits » et « Outils » sont calculées par Hugo (`layouts/home.html`).
 - Un tableau KUHN ajouté dans `tableaux.yaml` n'apparaît qu'après une compilation de Hugo
   (immédiate avec `npm run dev`).
 

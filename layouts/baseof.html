@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{{- /* Coque du site, à la place de celle de hugo-book : en-tête collé en haut (marque, rubriques,
+       recherche, bouton Contact), contenu, pied de page. Sur mobile, la loupe et le menu sont des
+       <details> : ils s'ouvrent sans JS. Styles : assets/_navigation.scss.
+       Les gabarits remplissent le bloc « main » ; par défaut, le texte de la page dans une colonne. */ -}}
+<html lang="{{ default .Site.Language.Lang .Site.LanguageCode }}" dir="{{ default "ltr" .Site.Language.LanguageDirection }}">
+<head>
+  {{ partial "docs/html-head" . }}
+  {{ partial "docs/inject/head" . }}
+</head>
+<body dir="{{ default "ltr" .Site.Language.LanguageDirection }}" class="book-kind-{{ .Kind }} book-type-{{ .Type }}{{ with .Layout }} book-layout-{{ . }}{{ end }}">
+  {{ partial "navigation/icones.html" . }}
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  {{ partial "navigation/entete-site.html" . }}
+
+  <main id="contenu" class="site-contenu" tabindex="-1">
+    {{ partial "docs/inject/content-before" . }}
+    {{- block "main" . }}
+    <div class="conteneur">
+      <div class="page-tete">
+        {{ partial "navigation/ariane.html" . }}
+        <h1>{{ partial "docs/title" . }}</h1>
+      </div>
+      <article class="markdown colonne-lecture">
+        {{- .Content -}}
+      </article>
+    </div>
+    {{- end }}
+    {{ partial "docs/inject/content-after" . }}
+  </main>
+
+  {{ partial "navigation/pied-site.html" . }}
+
+  {{- /* Bouton « copier » des blocs de code, comme dans hugo-book */}}
+  {{- with resources.Get "clipboard.js" | resources.Minify }}
+  <script>{{ .Content | safeJS }}</script>
+  {{- end }}
+  {{- with resources.Get "navigation.js" | resources.Minify }}
+  <script>{{ .Content | safeJS }}</script>
+  {{- end }}
+  {{ partial "docs/inject/body" . }}
+</body>
+</html>

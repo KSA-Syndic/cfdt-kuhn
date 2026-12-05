@@ -1,36 +1,28 @@
-{{- /* Liste des actualités, une année à la fois : la plus récente s'affiche d'abord, les boutons
-       « ← 2025 » et « 2027 → » sous la liste passent d'une année à l'autre (ancres #annee-…, voir
-       .actus-annees dans _custom.scss). Sans :has, le navigateur montre toutes les années à la suite. */ -}}
+{{- /* Liste des actualités, toutes années confondues, de la plus récente à la plus ancienne :
+       10 par page (pagination.pagerSize dans hugo.toml), une carte en ligne par article (vignette :
+       le champ image, sinon un emplacement neutre). Au-dessus, les pastilles des sujets les plus
+       utilisés (navigation/pastilles.html). */ -}}
 {{ define "main" }}
-  <header class="markdown">
+{{- $pager := .Paginate (partial "navigation/pages-rubrique.html" .).ByDate.Reverse }}
+<div class="conteneur">
+  <div class="page-tete">
+    {{ partial "navigation/ariane.html" . }}
     <h1>{{ partial "docs/title" . }}</h1>
-    {{- .Content -}}
-  </header>
-  {{- $annees := (partial "navigation/pages-rubrique.html" .).GroupByDate "2006" }}
-  <div class="actus-annees">
-  {{- range $i, $groupe := $annees }}
-  <section class="actus-annee" id="annee-{{ .Key }}" aria-labelledby="annee-{{ .Key }}-titre">
-    <h2 class="actus-annee__titre" id="annee-{{ .Key }}-titre">{{ .Key }}</h2>
-    <ul class="liste-pages">
-      {{- range .Pages }}
-      {{ partial "navigation/item-liste.html" (dict "Page" .) }}
-      {{- end }}
-    </ul>
-    {{- if gt (len $annees) 1 }}
-    <nav class="actus-annee__nav" aria-label="Changer d'année">
-      {{- if lt (add $i 1) (len $annees) }}{{ with (index $annees (add $i 1)).Key }}
-      <a class="actus-annee__lien actus-annee__lien--avant" href="#annee-{{ . }}" aria-label="Actualités de {{ . }}"><span aria-hidden="true">← </span>{{ . }}</a>
-      {{- end }}{{ end }}
-      {{- if gt $i 0 }}{{ with (index $annees (sub $i 1)).Key }}
-      <a class="actus-annee__lien actus-annee__lien--apres" href="#annee-{{ . }}" aria-label="Actualités de {{ . }}">{{ . }}<span aria-hidden="true"> →</span></a>
-      {{- end }}{{ end }}
-    </nav>
+    {{- with .Content }}
+    <div class="chapo markdown">{{ . }}</div>
     {{- end }}
-  </section>
-  {{- end }}
   </div>
+
+  {{ partial "navigation/pastilles.html" . }}
+  {{- $total := $pager.TotalNumberOfElements }}
+  <p class="compte">{{ $total }} article{{ if gt $total 1 }}s{{ end }}, du plus récent au plus ancien</p>
+
+  <ul class="liste-cartes">
+    {{- range $pager.Pages }}
+    <li>{{ partial "navigation/carte.html" (dict "Page" . "Forme" "ligne" "Niveau" 2) }}</li>
+    {{- end }}
+  </ul>
+
+  {{ partial "navigation/pagination.html" . }}
+</div>
 {{ end }}
-
-{{ define "toc-container" }}{{ end }}
-
-{{ define "footer" }}{{ end }}

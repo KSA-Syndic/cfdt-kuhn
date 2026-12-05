@@ -1,0 +1,33 @@
+{{- /* Pied de page du site : la section, les rubriques, un bloc contact. */ -}}
+{{- $contact := site.GetPage "/contact" -}}
+<footer class="pied-site">
+  <div class="conteneur pied-site__in">
+    <div>
+      <a class="marque" href="{{ site.Home.RelPermalink }}"><img src="{{ "favicon.svg" | relURL }}" alt="" width="40" height="40">CFDT KUHN</a>
+      <p>Le site de la section, pour tous les salarié·es de KUHN, syndiqué·es ou non.</p>
+    </div>
+    <nav aria-label="Rubriques (pied de page)">
+      <h2>Rubriques</h2>
+      <ul>
+        {{- range partial "navigation/rubriques.html" . }}
+        <li><a href="{{ .RelPermalink }}">{{ partial "navigation/libelle.html" . }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    {{- with $contact }}
+    <div>
+      <h2>Contact</h2>
+      <p>Une question sur tes droits, un souci au travail&nbsp;? Écris à la section ou viens en parler à tes élu·es.</p>
+      <a class="bouton bouton--second" href="{{ .RelPermalink }}">Nous contacter</a>
+    </div>
+    {{- end }}
+  </div>
+  <div class="conteneur">
+    <div class="pied-site__bas">
+      <p>Section syndicale CFDT KUHN</p>
+      {{- with $contact }}<p><a href="{{ .RelPermalink }}">Contact</a></p>{{ end }}
+    </div>
+    {{ partial "docs/inject/footer" . }}
+  </div>
+</footer>
+{{- /**/ -}}

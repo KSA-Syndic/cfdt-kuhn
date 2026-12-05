@@ -1,0 +1,11 @@
+{{- /* Fil d'Ariane : Accueil › Rubrique › Page. La page en cours n'est pas un lien. */ -}}
+{{- $page := . -}}
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <ol>
+    {{- range .Ancestors.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ partial "navigation/libelle.html" . }}</a></li>
+    {{- end }}
+    <li aria-current="page">{{ partial "navigation/libelle.html" $page }}</li>
+  </ol>
+</nav>
+{{- /**/ -}}

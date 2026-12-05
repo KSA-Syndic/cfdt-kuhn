@@ -20,13 +20,6 @@
 <script>
 (function () {
   if (document.querySelector('.full-width-post')) return;
-  var root = document.documentElement;
-  root.classList.remove(
-    'full-width-post',
-    'full-width-post-expanded',
-    'full-width-post-menu-in-flow',
-    'full-width-post-menu-drawer'
-  );
-  root.style.removeProperty('--full-width-post-menu-w');
+  document.documentElement.classList.remove('full-width-post', 'full-width-post-expanded');
 })();
 </script>

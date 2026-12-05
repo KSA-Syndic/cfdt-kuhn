@@ -6,6 +6,26 @@ theme = ['hugo-book']
 enableInlineShortcodes = true
 enableGitInfo = true
 enableEmoji = true
+# Les sujets gardent la casse où ils sont écrits (« grève », « CET »)
+capitalizeListTitles = false
+
+# Une seule taxonomie : les sujets (tags). « categories » ne servait pas.
+[taxonomies]
+  tag = 'tags'
+
+# Listes paginées : actualités et pages de sujet
+[pagination]
+  pagerSize = 10
+
+# « À lire aussi » en bas des fiches (.Related) : les pages qui partagent des sujets
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = true
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
+
 [params]
   # (Optional, default light) Sets color theme: light, dark or auto.
   # Theme 'auto' switches between dark and light modes based on browser/os preferences
@@ -26,6 +46,12 @@ enableEmoji = true
   BookPortableLinks = true
   # Dates des actualités : « 25 octobre 2026 »
   BookDateFormat = '2 January 2006'
+
+  # Navigation (layouts/partials/navigation/libelle.html) : nom d'une rubrique dans l'en-tête, le pied
+  # de page et le fil d'Ariane, quand il diffère de son titre. Clé : nom du dossier ou du fichier.
+  [params.navigation.libelles]
+    droits = 'Mes droits'
+    tags = 'Sujets'
 
 [markup.goldmark.renderer]
   unsafe = true # requis par le HTML brut de quelques pages (accueil, documents, convention collective)

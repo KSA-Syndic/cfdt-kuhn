@@ -1,0 +1,38 @@
+{{- /* Carte d'une page (accueil, liste des actualités, sujets, « À lire aussi »). Tout le bloc mène à la
+       page (lien étendu du titre). Paramètres :
+         Page      la page
+         Forme     « grille » (défaut) ou « ligne » (vignette à gauche, liste des actualités)
+         Niveau    niveau du titre (3 par défaut)
+         Etiquettes  sujets à montrer (défaut : ceux de la page, 4 au plus)
+         Longueur  longueur du résumé (voir resume.html) */ -}}
+{{- $page := .Page -}}
+{{- $forme := .Forme | default "grille" -}}
+{{- $niveau := .Niveau | default 3 -}}
+{{- $rubrique := partial "navigation/rubrique.html" $page -}}
+{{- $chrono := and $rubrique $rubrique.Params.chronologique -}}
+{{- $etiquettes := .Etiquettes | default (first 4 ($page.Params.tags | default slice)) -}}
+{{- $resume := partial "navigation/resume.html" (dict "Page" $page "Longueur" .Longueur) -}}
+<article class="carte{{ if eq $forme "ligne" }} carte--ligne{{ end }}">
+  {{- if eq $forme "ligne" }}
+  {{- with $page.Params.image }}
+  <div class="vignette"><img src="{{ . | relURL }}" alt="" loading="lazy"></div>
+  {{- else }}
+  <div class="vignette vignette--vide"><img src="{{ "favicon.svg" | relURL }}" alt="" width="40" height="40"></div>
+  {{- end }}
+  {{- end }}
+  {{- if $chrono }}
+  <p class="carte__date">{{ partial "navigation/date.html" $page }}</p>
+  {{- else if and .AvecRubrique $rubrique }}
+  <p class="carte__date">{{ partial "navigation/libelle.html" $rubrique }}</p>
+  {{- end }}
+  <h{{ $niveau }} class="carte__titre"><a class="lien-etendu" href="{{ $page.RelPermalink }}">{{ partial "docs/title" $page }}</a></h{{ $niveau }}>
+  {{- with $resume }}
+  <p class="carte__resume">{{ . }}</p>
+  {{- end }}
+  {{- with $etiquettes }}
+  <ul class="etiquettes" aria-label="{{ $.LibelleEtiquettes | default "Sujets" }}">
+    {{- range . }}<li>{{ . }}</li>{{ end -}}
+  </ul>
+  {{- end }}
+</article>
+{{- /**/ -}}

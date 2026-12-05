@@ -1,16 +1,16 @@
 /* integration.js — côté article. Chargé une fois par layouts/partials/docs/inject/body.html
    quand la page contient {{< interactif >}}, {{< tableau-kuhn >}} ou un lien [terme](#def-…).
    - hauteur « auto » : l'iframe (même origine) prend exactement la hauteur de son contenu ;
-   - hauteur « ecran » : l'iframe occupe l'écran sous l'en-tête de hugo-book (--interactif-entete) ;
+   - hauteur « ecran » : l'iframe occupe l'écran sous l'en-tête collé du site (--interactif-entete) ;
    - transmet la requête de la page (?image=3) à l'iframe ;
    - transforme les liens [terme](#def-id) en bulles du glossaire (window.KuhnGlossaire). */
 (function (w, doc) {
   'use strict';
 
-  /* ---------- Hauteur de l'en-tête de hugo-book (visible sur mobile) ---------- */
+  /* ---------- Hauteur de l'en-tête collé du site (.entete-site, ou celui de hugo-book) ---------- */
 
   function majEntete() {
-    var h = doc.querySelector('.book-header');
+    var h = doc.querySelector('.entete-site') || doc.querySelector('.book-header');
     var px = h && h.offsetParent !== null ? Math.ceil(h.getBoundingClientRect().height) : 0;
     doc.documentElement.style.setProperty('--interactif-entete', px + 'px');
   }

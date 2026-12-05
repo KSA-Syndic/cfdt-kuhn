@@ -1,23 +1,24 @@
+{{- /* Page d'un sujet (/tags/<sujet>/) : les pages qui le portent, toutes rubriques confondues, en
+       cartes comme la liste des actualités, 10 par page. Les pastilles permettent de passer d'un sujet
+       à l'autre. */ -}}
 {{ define "main" }}
-  <ul class="liste-pages">
-    {{- range sort .Paginator.Pages }}
-    {{ partial "navigation/item-liste.html" (dict "Page" . "Niveau" 2 "AvecRubrique" true) }}
+{{- $pager := .Paginate .Pages.ByDate.Reverse }}
+<div class="conteneur">
+  <div class="page-tete">
+    {{ partial "navigation/ariane.html" . }}
+    <h1>Sujet&nbsp;: {{ .LinkTitle }}</h1>
+  </div>
+
+  {{ partial "navigation/pastilles.html" . }}
+  {{- $total := $pager.TotalNumberOfElements }}
+  <p class="compte">{{ $total }} page{{ if gt $total 1 }}s{{ end }} sur ce sujet, de la plus récente à la plus ancienne</p>
+
+  <ul class="liste-cartes">
+    {{- range $pager.Pages }}
+    <li>{{ partial "navigation/carte.html" (dict "Page" . "Forme" "ligne" "Niveau" 2 "AvecRubrique" true) }}</li>
     {{- end }}
   </ul>
-{{ end }}
 
-{{ define "toc-container" }}
-<aside class="book-toc">
-  <div class="book-toc-content">
-    {{ template "toc" . }}
-  </div>
-</aside>
-{{ end }}
-
-{{ define "toc" }}
-  {{ partial "docs/taxonomy" . }}
-{{ end }}
-
-{{ define "footer" }}
-  {{ partial "docs/pagination.html" . }}
+  {{ partial "navigation/pagination.html" . }}
+</div>
 {{ end }}

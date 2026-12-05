@@ -6,9 +6,9 @@
   bulles-liens, adresses des pages interactives. */ -}}
 {{ define "main" }}
 <div id="apercu" class="apercu">
-  <article class="markdown book-article">
+  <div class="conteneur">
     <p class="apercu__attente">L'aperçu s'affiche ici quand tu ouvres une page dans l'admin.</p>
-  </article>
+  </div>
 </div>
 
 {{- /* Tableaux KUHN : un <template> par tableau de data/kuhn/tableaux.yaml */}}
@@ -22,11 +22,11 @@
   {{- end }}
 </div>
 
-{{- /* Rubriques (titre, adresse) et pages interactives (adresse avec empreinte) */}}
+{{- /* Rubriques (titre, nom dans la navigation, adresse) et pages interactives (adresse avec empreinte) */}}
 {{- $rubriques := dict }}
 {{- range $collection, $chemin := dict "mon_actualite" "/actualites" "mes_droits" "/droits" "mes_outils" "/outils" }}
   {{- with site.GetPage $chemin }}
-    {{- $rubriques = merge $rubriques (dict $collection (dict "titre" .Title "url" .RelPermalink "chronologique" (.Params.chronologique | default false))) }}
+    {{- $rubriques = merge $rubriques (dict $collection (dict "titre" .Title "libelle" (partial "navigation/libelle.html" .) "url" .RelPermalink "chronologique" (.Params.chronologique | default false))) }}
   {{- end }}
 {{- end }}
 {{- $interactifs := dict }}
@@ -53,6 +53,3 @@
 {{- $js := resources.Get "apercu/index.jsx" | js.Build $opts | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}
-
-{{ define "toc" }}{{ end }}
-{{ define "footer" }}{{ end }}

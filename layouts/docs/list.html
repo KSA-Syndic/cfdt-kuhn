@@ -1,18 +1,20 @@
-{{- /* Page d'une rubrique non datée (Droits, Outils) : le texte d'accueil de son _index, puis la
-       liste de ses pages (navigation/item-liste.html), dans l'ordre du menu. Le thème n'affichait
-       qu'une page vide. */ -}}
+{{- /* Page d'une rubrique non datée (Droits, Outils) : le texte d'accueil de son _index, puis ses
+       pages en tuiles, dans l'ordre du menu (navigation/pages-rubrique.html). */ -}}
 {{ define "main" }}
-<article class="markdown book-article">
-  <h1>{{ partial "docs/title" . }}</h1>
-  {{- .Content -}}
-</article>
-{{- with partial "navigation/pages-rubrique.html" . }}
-<ul class="liste-pages">
-  {{- range . }}
-  {{ partial "navigation/item-liste.html" (dict "Page" . "Niveau" 2) }}
+<div class="conteneur">
+  <div class="page-tete">
+    {{ partial "navigation/ariane.html" . }}
+    <h1>{{ partial "docs/title" . }}</h1>
+    {{- with .Content }}
+    <div class="chapo markdown">{{ . }}</div>
+    {{- end }}
+  </div>
+  {{- with partial "navigation/pages-rubrique.html" . }}
+  <ul class="tuiles">
+    {{- range . }}
+    <li>{{ partial "navigation/tuile.html" . }}</li>
+    {{- end }}
+  </ul>
   {{- end }}
-</ul>
-{{- end }}
+</div>
 {{ end }}
-
-{{ define "toc-container" }}{{ end }}
