@@ -1,22 +1,27 @@
 {{- /* Mise en page d'une fiche (docs/single.html, posts/single.html) : fil d'Ariane, titre, date et
        sujets, texte, voisins dans la rubrique, « À lire aussi ». À droite sur ordinateur, le sommaire
        (si bookToC le demande) et un encadré contact ; sur mobile, le sommaire est replié en haut.
-       Classes recopiées dans l'aperçu Tina (assets/apercu/index.jsx, Page). */ -}}
+       Classes recopiées dans l'aperçu Tina (assets/apercu/index.jsx, Page).
+       Recherche (docs/recherche.md) : Pagefind n'indexe que .fiche__corps (data-pagefind-body), sans
+       le sommaire, les voisins ni « À lire aussi », avec sa rubrique en métadonnée. */ -}}
 {{- $page := . -}}
 {{- $sommaire := partial "docs/toc-show" . -}}
 {{- $contact := site.GetPage "/contact" -}}
 {{- $avecContact := and $contact (ne $contact .) -}}
+{{- /* rubrique affichée dans les résultats : la section (Actualités, Mes droits, Outils), sinon la
+       page seule elle-même (Documents, Contact) */ -}}
+{{- $rubrique := or (partial "navigation/rubrique.html" .) . -}}
 <div class="conteneur">
   <div class="page-tete page-tete--fiche">
     {{ partial "navigation/ariane.html" . }}
   </div>
 
   <div class="fiche{{ if not (or $sommaire $avecContact) }} fiche--seule{{ end }}">
-    <div class="fiche__corps">
+    <div class="fiche__corps" data-pagefind-body data-pagefind-meta="rubrique:{{ partial "navigation/libelle.html" $rubrique }}">
       {{ partial "navigation/entete.html" . }}
 
       {{- if $sommaire }}
-      <details class="sommaire-mobile">
+      <details class="sommaire-mobile" data-pagefind-ignore>
         <summary><span>Sur cette page</span><svg class="icone" aria-hidden="true"><use href="#i-bas"/></svg></summary>
         {{- /* deuxième copie du sommaire : sans son id, qui reste unique */}}
         {{ replace (partial "docs/toc" .) `id="TableOfContents"` `aria-label="Sommaire"` | safeHTML }}
@@ -31,7 +36,7 @@
 
       {{- $proches := where (first 6 (site.RegularPages.Related .)) "Params.bookHidden" "ne" true }}
       {{- with first 3 $proches }}
-      <section class="a-lire" aria-labelledby="a-lire-titre">
+      <section class="a-lire" aria-labelledby="a-lire-titre" data-pagefind-ignore>
         <h2 id="a-lire-titre">À lire aussi</h2>
         <ul class="grille-cartes">
           {{- range . }}
@@ -44,7 +49,7 @@
     </div>
 
     {{- if or $sommaire $avecContact }}
-    <aside class="fiche__aside">
+    <aside class="fiche__aside" data-pagefind-ignore>
       <div class="sommaire">
         {{- if $sommaire }}
         <p class="sommaire__titre" id="sommaire-titre">Sur cette page</p>

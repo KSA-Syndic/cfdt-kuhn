@@ -11,7 +11,7 @@
 {{- if ge $i 0 }}
 {{- $avant := false }}{{ if gt $i 0 }}{{ $avant = index $pages (sub $i 1) }}{{ end -}}
 {{- $apres := false }}{{ if lt (add $i 1) (len $pages) }}{{ $apres = index $pages (add $i 1) }}{{ end -}}
-<nav class="voisins" aria-label="Autres pages de la rubrique {{ partial "docs/title" $rubrique }}">
+<nav class="voisins" data-pagefind-ignore aria-label="Autres pages de la rubrique {{ partial "docs/title" $rubrique }}">
   {{- with $avant }}
   <a class="voisins__lien voisins__lien--avant" href="{{ .RelPermalink }}" rel="prev">
     <span class="voisins__sens"><span aria-hidden="true">← </span>{{ if $chrono }}Plus ancien{{ else }}Précédent{{ end }}</span>

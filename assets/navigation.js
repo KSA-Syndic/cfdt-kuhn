@@ -11,7 +11,7 @@
       if (!d.open) return;
       panneaux.forEach(function (autre) { if (autre !== d) autre.open = false; });
       if (d.classList.contains('m-loupe')) {
-        var champ = document.getElementById('book-search-input');
+        var champ = document.getElementById('recherche-champ');
         if (champ) champ.focus();
       }
     });

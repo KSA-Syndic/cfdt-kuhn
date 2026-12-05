@@ -121,6 +121,11 @@ jobs:
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
             --cacheDir "${{ runner.temp }}/hugo_cache"
 
+      # Index de recherche (docs/recherche.md), écrit dans public/pagefind/
+      - name: Index the site with Pagefind
+        run: |
+          npx pagefind --site public
+
       # - name: Debug list build and static directories
       #   run: |
       #     echo 'Contenu du répertoire public (site généré) :'

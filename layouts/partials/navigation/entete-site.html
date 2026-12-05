@@ -1,11 +1,13 @@
 {{- /* En-tête du site, collé en haut. Ordinateur : marque, rubriques, recherche, bouton « Nous contacter ».
        Mobile (sous 56rem) : marque, loupe et menu, deux <details> qui s'ouvrent sans JS ; la loupe
        affiche le même champ de recherche (la règle .m-loupe[open] ~ .recherche, dans _navigation.scss).
-       La recherche reste celle de hugo-book (assets/search.js) : mêmes id que docs/search.html. */ -}}
+       Recherche : Pagefind (docs/recherche.md, assets/recherche.js). Sans JS, le formulaire envoie
+       vers la page /recherche/?q=… ; avec JS, les résultats s'affichent sous le champ. */ -}}
 {{- $courante := . -}}
 {{- $rubriques := partial "navigation/rubriques.html" . -}}
 {{- $contact := site.GetPage "/contact" -}}
-<header class="entete-site">
+{{- $recherche := site.GetPage "/recherche" -}}
+<header class="entete-site" data-pagefind-ignore>
   <div class="conteneur entete-site__in">
     <a class="marque" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
       <img src="{{ "favicon.svg" | relURL }}" alt="" width="40" height="40">CFDT KUHN
@@ -20,17 +22,24 @@
       </ul>
     </nav>
 
-    {{- if default true site.Params.BookSearch }}
     <details class="m-loupe">
       <summary><svg class="icone" aria-hidden="true"><use href="#i-loupe"/></svg><span class="visuellement-cache">Rechercher</span></summary>
     </details>
-    <form class="recherche" role="search" action="#" onsubmit="return false">
-      <label class="visuellement-cache" for="book-search-input">Rechercher sur le site</label>
+    {{- /* data-pagefind : adresse du script de Pagefind ; data-racine : racine du site (adresses des
+           résultats) ; data-dev : hugo server, qui n'a pas d'index. */}}
+    <form class="recherche" role="search" action="{{ with $recherche }}{{ .RelPermalink }}{{ else }}{{ "recherche/" | relURL }}{{ end }}" method="get"
+          data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" data-racine="{{ site.Home.RelPermalink }}"{{ if hugo.IsServer }} data-dev{{ end }}>
+      <label class="visuellement-cache" for="recherche-champ">Rechercher sur le site</label>
       <svg class="icone" aria-hidden="true"><use href="#i-loupe"/></svg>
-      <input id="book-search-input" type="search" placeholder="Rechercher sur le site" autocomplete="off" maxlength="64" data-hotkeys="s/">
-      <ul id="book-search-results" aria-live="polite"></ul>
+      <input id="recherche-champ" name="q" type="search" placeholder="Rechercher sur le site" autocomplete="off" maxlength="64"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="recherche-liste">
+      <div class="recherche__panneau" id="recherche-panneau" hidden>
+        <p class="recherche__etat" id="recherche-etat"></p>
+        <ul class="recherche__liste" id="recherche-liste" role="listbox" aria-label="Résultats de la recherche"></ul>
+        <a class="recherche__tout" id="recherche-tout" href="#" hidden></a>
+      </div>
+      <p class="visuellement-cache" id="recherche-annonce" role="status"></p>
     </form>
-    {{- end }}
 
     {{- with $contact }}
     <a class="bouton entete-site__contact" href="{{ .RelPermalink }}">Nous contacter</a>

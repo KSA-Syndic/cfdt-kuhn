@@ -1,0 +1,36 @@
+{{- /* Page /recherche/?q=… (docs/recherche.md) : la cible du champ de l'en-tête quand JS manque, et
+       la liste complète des résultats. assets/recherche.js lit ?q=, interroge Pagefind et remplit
+       #page-recherche-resultats. Sans JS, un message renvoie vers les rubriques. */ -}}
+{{ define "main" }}
+<div class="conteneur">
+  <div class="page-tete">
+    {{ partial "navigation/ariane.html" . }}
+    <h1>Rechercher sur le site</h1>
+  </div>
+
+  <div class="page-recherche colonne-lecture" id="page-recherche">
+    <form class="page-recherche__form" role="search" action="{{ .RelPermalink }}" method="get">
+      <label for="page-recherche-champ">Un mot, une expression</label>
+      <div class="page-recherche__ligne">
+        <input id="page-recherche-champ" name="q" type="search" autocomplete="off" maxlength="64" placeholder="Par exemple : télétravail, grève">
+        <button class="bouton" type="submit">Rechercher</button>
+      </div>
+    </form>
+
+    <noscript>
+      <div class="page-recherche__info">
+        <p>La recherche a besoin de JavaScript, et il est désactivé dans ton navigateur. Tu peux quand même parcourir les rubriques&nbsp;:</p>
+        <ul>
+          {{- range partial "navigation/rubriques.html" . }}
+          <li><a href="{{ .RelPermalink }}">{{ partial "navigation/libelle.html" . }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </noscript>
+
+    <p class="page-recherche__etat" id="page-recherche-etat" role="status"></p>
+    <ol class="page-recherche__resultats" id="page-recherche-resultats"></ol>
+    <button class="bouton bouton--second page-recherche__plus" id="page-recherche-plus" type="button" hidden>Voir plus de résultats</button>
+  </div>
+</div>
+{{ end }}

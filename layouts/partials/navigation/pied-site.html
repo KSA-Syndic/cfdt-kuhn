@@ -1,6 +1,6 @@
 {{- /* Pied de page du site : la section, les rubriques, un bloc contact. */ -}}
 {{- $contact := site.GetPage "/contact" -}}
-<footer class="pied-site">
+<footer class="pied-site" data-pagefind-ignore>
   <div class="conteneur pied-site__in">
     <div>
       <a class="marque" href="{{ site.Home.RelPermalink }}"><img src="{{ "favicon.svg" | relURL }}" alt="" width="40" height="40">CFDT KUHN</a>

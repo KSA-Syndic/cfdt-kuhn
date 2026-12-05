@@ -3,7 +3,7 @@
        recherche, bouton Contact), contenu, pied de page. Sur mobile, la loupe et le menu sont des
        <details> : ils s'ouvrent sans JS. Styles : assets/_navigation.scss.
        Les gabarits remplissent le bloc « main » ; par défaut, le texte de la page dans une colonne. */ -}}
-<html lang="{{ default .Site.Language.Lang .Site.LanguageCode }}" dir="{{ default "ltr" .Site.Language.LanguageDirection }}">
+<html lang="{{ .Site.Language.Lang }}" dir="{{ default "ltr" .Site.Language.LanguageDirection }}">
 <head>
   {{ partial "docs/html-head" . }}
   {{ partial "docs/inject/head" . }}
@@ -37,6 +37,10 @@
   <script>{{ .Content | safeJS }}</script>
   {{- end }}
   {{- with resources.Get "navigation.js" | resources.Minify }}
+  <script>{{ .Content | safeJS }}</script>
+  {{- end }}
+  {{- /* Recherche Pagefind : champ de l'en-tête et page /recherche/ (docs/recherche.md) */}}
+  {{- with resources.Get "recherche.js" | resources.Minify }}
   <script>{{ .Content | safeJS }}</script>
   {{- end }}
   {{ partial "docs/inject/body" . }}

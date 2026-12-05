@@ -190,13 +190,13 @@ a.marque,
     height: 100%;
     min-height: var(--charte-size-target);
     padding: 0 var(--charte-space-sm);
-    color: var(--charte-color-text);
+    color: var(--charte-color-nav-text);
     font-weight: var(--charte-font-weight-medium);
     text-decoration: none;
     white-space: nowrap;
 
     &:hover {
-      color: var(--charte-color-text);
+      color: var(--charte-color-nav-text);
       opacity: 1;
       text-decoration: underline;
       text-decoration-color: var(--charte-color-border-strong);
@@ -223,12 +223,12 @@ a.marque,
       bottom: calc(-1 * var(--charte-border-width));
       height: var(--accent-epais);
       border-radius: var(--charte-radius-sm) var(--charte-radius-sm) 0 0;
-      background: var(--charte-color-primary);
+      background: var(--charte-color-nav-active);
     }
   }
 }
 
-// Recherche (Fuse de hugo-book pour l'instant : #book-search-input, #book-search-results)
+// Recherche Pagefind (assets/recherche.js, docs/recherche.md) : champ, puis résultats sous le champ
 .recherche {
   position: relative;
   flex: 0 1 17rem;
@@ -262,56 +262,106 @@ a.marque,
     &:focus {
       background: var(--charte-color-background);
     }
+  }
 
-    // pendant le chargement de l'index (search.js passe le champ en required)
-    &:required {
-      cursor: progress;
-    }
+  [hidden] {
+    display: none !important;
   }
 }
 
-#book-search-results {
+.recherche__panneau {
   position: absolute;
-  left: 0;
   right: 0;
   top: calc(100% + var(--charte-space-xs));
   z-index: 25;
+  box-sizing: border-box;
+  width: 28rem;
+  min-width: 100%;
   max-height: 70vh;
   overflow-y: auto;
-  margin: 0;
-  padding: var(--charte-space-xs) 0;
+  padding: var(--charte-space-xs) 0 0;
   border: var(--trait);
   border-radius: var(--charte-radius-md);
   background: var(--charte-color-background);
   box-shadow: var(--charte-shadow-popover);
+}
+
+.recherche__etat {
+  margin: 0;
+  padding: var(--charte-space-sm) var(--charte-space-md) var(--charte-space-md);
+  color: var(--charte-color-text-muted);
+  font-size: var(--charte-font-size-sm);
+}
+
+.recherche__liste {
+  margin: 0;
+  padding: 0;
   list-style: none;
 
-  &:empty {
-    display: none;
-  }
-
   li {
+    margin: 0;
     padding: 0;
   }
 
   a {
     display: block;
-    padding: var(--charte-space-sm) var(--charte-space-md) 0;
-    color: var(--charte-color-link);
-    font-weight: var(--charte-font-weight-medium);
+    padding: var(--charte-space-sm) var(--charte-space-md);
+    color: var(--charte-color-text);
     text-decoration: none;
+  }
 
-    &:hover,
-    &:focus-visible {
+  // option choisie au clavier ou survolée : fond gris et trait orange à gauche
+  [aria-selected="true"] a {
+    background: var(--charte-color-background-muted);
+    box-shadow: inset var(--accent-epais) 0 0 var(--charte-color-primary);
+
+    .resultat__titre {
       text-decoration: underline;
     }
   }
+}
 
-  small {
-    display: block;
-    padding: 0 var(--charte-space-md) var(--charte-space-sm);
-    color: var(--charte-color-text-muted);
-    font-size: var(--charte-font-size-xs);
+.recherche__tout {
+  display: block;
+  padding: var(--charte-space-sm) var(--charte-space-md);
+  border-top: var(--trait);
+  color: var(--charte-color-link);
+  font-size: var(--charte-font-size-sm);
+  font-weight: var(--charte-font-weight-semibold);
+
+  &:hover {
+    color: var(--charte-color-link-hover);
+  }
+}
+
+// Un résultat (en-tête et page /recherche/) : rubrique, titre, extrait avec les mots trouvés
+.resultat__rubrique {
+  display: block;
+  color: var(--charte-color-text-muted);
+  font-size: var(--charte-font-size-xs);
+  font-weight: var(--charte-font-weight-semibold);
+}
+
+.resultat__titre {
+  display: block;
+  color: var(--charte-color-link);
+  font-weight: var(--charte-font-weight-semibold);
+  line-height: var(--charte-font-line-height-tight);
+}
+
+.resultat__extrait {
+  display: block;
+  margin-top: var(--charte-space-xs);
+  color: var(--charte-color-text-muted);
+  font-size: var(--charte-font-size-sm);
+  line-height: var(--charte-font-line-height-normal);
+
+  // mot trouvé : surligné en orange clair
+  mark {
+    padding: 0;
+    border-radius: var(--charte-radius-sm);
+    background: var(--charte-color-alpha-orange-25);
+    color: var(--charte-color-text);
   }
 }
 
@@ -382,14 +432,14 @@ a.marque,
     min-height: 3rem;
     padding: 0 var(--charte-space-sm);
     border-bottom: var(--charte-border-width) solid var(--charte-color-border-subtle);
-    color: var(--charte-color-text);
+    color: var(--charte-color-nav-text);
     font-size: var(--charte-font-size-lg);
     font-weight: var(--charte-font-weight-medium);
     text-decoration: none;
 
     &:hover {
       opacity: 1;
-      color: var(--charte-color-text);
+      color: var(--charte-color-nav-text);
       text-decoration: underline;
     }
 
@@ -1234,6 +1284,97 @@ a.pastille {
   }
 }
 
+// ---------- Page /recherche/ : layouts/recherche/single.html ----------
+
+.page-recherche {
+  padding-bottom: var(--charte-space-2xl);
+
+  label {
+    display: block;
+    margin-bottom: var(--charte-space-xs);
+    font-weight: var(--charte-font-weight-semibold);
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.page-recherche__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--charte-space-sm);
+
+  input {
+    flex: 1 1 14rem;
+    box-sizing: border-box;
+    min-height: var(--charte-size-target);
+    padding: 0 var(--charte-space-md);
+    border: var(--charte-border-width) solid var(--charte-color-border-strong);
+    border-radius: var(--charte-radius-md);
+    background: var(--charte-color-background);
+    color: var(--charte-color-text);
+    font: inherit;
+  }
+}
+
+.page-recherche__info {
+  margin-top: var(--charte-space-lg);
+  padding: var(--charte-space-md) var(--charte-space-lg);
+  border-radius: var(--charte-radius-md);
+  background: var(--charte-color-info-subtle);
+  color: var(--charte-color-text);
+
+  p {
+    margin: 0 0 var(--charte-space-sm);
+  }
+
+  ul {
+    margin: 0;
+  }
+}
+
+.page-recherche__etat {
+  margin: var(--charte-space-lg) 0 var(--charte-space-sm);
+  color: var(--charte-color-text-muted);
+  font-size: var(--charte-font-size-sm);
+}
+
+.page-recherche__resultats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .resultat {
+    margin: 0;
+    padding: var(--charte-space-md) 0;
+    border-bottom: var(--trait);
+  }
+
+  .resultat__titre {
+    margin: var(--charte-space-xs) 0 0;
+    font-size: var(--charte-font-size-lg);
+
+    a {
+      color: var(--charte-color-link);
+    }
+  }
+
+  .resultat__extrait {
+    margin-bottom: 0;
+    font-size: var(--charte-font-size-md);
+  }
+}
+
+.page-recherche__plus {
+  margin-top: var(--charte-space-lg);
+}
+
 // ---------- Largeur intermédiaire : sans le bouton (Contact reste dans les rubriques) ----------
 
 @media (min-width: 56rem) and (max-width: 67.99rem) {
@@ -1311,10 +1452,13 @@ a.pastille {
       top: calc(var(--charte-space-md) + var(--charte-size-target) / 2);
     }
 
-    #book-search-results {
+    .recherche__panneau {
       left: var(--charte-space-md);
       right: var(--charte-space-md);
       top: calc(100% - var(--charte-space-sm));
+      width: auto;
+      min-width: 0;
+      max-height: calc(100vh - var(--entete-h) - var(--charte-size-target) - 3 * var(--charte-space-md));
     }
   }
 

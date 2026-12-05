@@ -1,0 +1,6 @@
+# Pagefind (docs/recherche.md) lit ce fichier quand on lance « npx pagefind --site public » depuis
+# la racine du dépôt. Parties du texte à ne pas indexer, dont le HTML vient du thème hugo-book :
+# le code source des schémas Mermaid et le « # » des ancres de titres.
+exclude_selectors:
+  - ".mermaid"
+  - "a.anchor"

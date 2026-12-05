@@ -6,7 +6,7 @@
 {{- $chrono := and $rubrique $rubrique.Params.chronologique -}}
 <header class="fiche__tete">
   <h1>{{ partial "docs/title" . }}</h1>
-  <div class="fiche__meta">
+  <div class="fiche__meta" data-pagefind-ignore>
     {{- if $chrono }}
     <p class="fiche__date">Publié le {{ partial "navigation/date.html" . }}</p>
     {{- else if not .Lastmod.IsZero }}
