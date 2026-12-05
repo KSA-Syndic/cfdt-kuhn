@@ -1,7 +1,8 @@
 {{- /* Carte d'une page (accueil, liste des actualités, sujets, « À lire aussi »). Tout le bloc mène à la
        page (lien étendu du titre). Paramètres :
          Page      la page
-         Forme     « grille » (défaut) ou « ligne » (vignette à gauche, liste des actualités)
+         Forme     « grille » (défaut) ou « ligne » (vignette à gauche, liste des actualités ;
+                   image : voir couverture.html)
          Niveau    niveau du titre (3 par défaut)
          Etiquettes  sujets à montrer (défaut : ceux de la page, 4 au plus)
          Longueur  longueur du résumé (voir resume.html) */ -}}
@@ -14,8 +15,8 @@
 {{- $resume := partial "navigation/resume.html" (dict "Page" $page "Longueur" .Longueur) -}}
 <article class="carte{{ if eq $forme "ligne" }} carte--ligne{{ end }}">
   {{- if eq $forme "ligne" }}
-  {{- with $page.Params.image }}
-  <div class="vignette"><img src="{{ . | relURL }}" alt="" loading="lazy"></div>
+  {{- with partial "navigation/couverture.html" $page }}
+  <div class="vignette"><img src="{{ . }}" alt="" loading="lazy"></div>
   {{- else }}
   <div class="vignette vignette--vide"><img src="{{ "favicon.svg" | relURL }}" alt="" width="40" height="40"></div>
   {{- end }}

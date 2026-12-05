@@ -668,17 +668,17 @@ a.marque,
   }
 }
 
+// Sans image : le logo de la section sur fond orange pâle, comme le bandeau de l'accueil
 .vignette--vide {
   display: grid;
   place-items: center;
-  border: var(--charte-border-width) dashed var(--charte-color-border-strong);
+  border: var(--charte-border-width) solid var(--charte-color-primary-border);
+  background: var(--charte-color-primary-tint);
 
   img {
     width: 2.5rem;
     height: 2.5rem;
     object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.35;
   }
 }
 
