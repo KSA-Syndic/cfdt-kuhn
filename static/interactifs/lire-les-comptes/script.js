@@ -4,6 +4,9 @@
    30 % de trajet, puis l'animation de la scène jusqu'à 85 %, puis un temps d'arrêt.
    Les animations sont déclarées dans le dessin (index.html) : data-fx, data-t, data-v. Un effet marqué
    data-attente ne joue qu'au coup de défilement qui suit l'arrêt de la caméra sur son image.
+   Une scène marquée data-paliers="0 .2 … 1" se lit pas à pas : chaque coup de molette ou de doigt
+   la fait avancer d'un palier (avancement de son animation), jamais de deux, et elle ne s'arrête
+   jamais entre deux paliers. Les flèches et les boutons suivent les mêmes paliers.
    Données : la scène 9 lit le DERNIER exercice de window.KuhnDonnees ; les montants de l'Atelier
    (scènes 0 à 8) sont un exemple fictif écrit dans les dessins.
    ?image=N (0 à 9) ouvre directement l'image N. */
@@ -152,14 +155,33 @@
     ecouter() {
       const root = this.root;
       this.onUser = () => { this.tween = null; if (this.playing) this.setPlaying(false); };
-      root.addEventListener('scroll', () => { if (this.unit) { this.target = root.scrollTop / this.unit; this.kick(); } }, { passive: true });
-      root.addEventListener('wheel', this.onUser, { passive: true });
+      root.addEventListener('scroll', () => {
+        if (!this.unit) return;
+        const avant = this.target;
+        this.target = root.scrollTop / this.unit;
+        this.retenir(avant);
+        this.kick();
+      }, { passive: true });
+      root.addEventListener('wheel', (e) => {
+        if (this.playing) this.setPlaying(false);
+        if (this.roue(e)) e.preventDefault(); else this.tween = null;
+      }, { passive: false });
       /* au doigt, seul un glissement interrompt la lecture : un simple appui sur un bouton (Pause, ←, →…)
          ne doit pas l'arrêter avant que son propre clic ne s'exécute */
       root.addEventListener('touchstart', (e) => {
         this.appuiCommande = !!(e.target.closest && e.target.closest('button, a, summary, select, input'));
+        const t = e.touches[0];
+        this.doigt = { y: t ? t.clientY : 0, cible: e.target, mode: e.touches.length > 1 ? 'natif' : null, fait: false };
+        this.doigtPose = true;
       }, { passive: true });
-      root.addEventListener('touchmove', () => { if (!this.appuiCommande) this.onUser(); }, { passive: true });
+      root.addEventListener('touchmove', (e) => {
+        if (this.appuiCommande) return;
+        if (this.glisser(e)) { e.preventDefault(); return; }
+        this.onUser();
+      }, { passive: false });
+      const lever = (e) => { this.doigtPose = e.touches.length > 0; this.doigtLeve = performance.now(); };
+      root.addEventListener('touchend', lever, { passive: true });
+      root.addEventListener('touchcancel', lever, { passive: true });
       root.addEventListener('keydown', (e) => this.onKey(e));
       this.stage.addEventListener('pointermove', (e) => {
         if (!this.souris || e.pointerType !== 'mouse' || this.mobile) return;
@@ -243,7 +265,11 @@
         const paysage = v(pays);
         const portrait = port === pays ? paysage : v(port);
         const attente = paysage.fx.some((e) => e.attente) || portrait.fx.some((e) => e.attente);
-        return { el, i: +el.getAttribute('data-scene'), cap, art, paysage, portrait, v: paysage, fx: paysage.fx, p: -1, near: null, attente, ouvert: false, pose: null, ka: 0, words: txt.split(/\s+/).filter(Boolean).length };
+        const i = +el.getAttribute('data-scene');
+        const pal = nums(el.getAttribute('data-paliers'));
+        /* position de défilement de chaque palier ; le dernier tombe là où goTo pose la scène finie */
+        const paliers = pal.length > 1 && i > 0 ? pal.map((a) => a >= 1 ? this.doneAt(i) : this.START + (i - 1) + this.T + a * (this.DONE - this.T)) : null;
+        return { el, i, cap, art, paysage, portrait, v: paysage, fx: paysage.fx, p: -1, near: null, attente, ouvert: false, pose: null, ka: 0, paliers, words: txt.split(/\s+/).filter(Boolean).length };
       });
       this.wheels = Array.from(this.stage.querySelectorAll('[data-wheel]')).map((el) => ({ el, k: +el.getAttribute('data-wheel') }));
       this.convoi = this.stage.querySelector('[data-convoi]');
@@ -320,13 +346,114 @@
     }
 
     step(dir) {
+      const pal = this.palierSuivant(dir, null);
+      if (pal) { this.allerPalier(pal); return; }
       const base = this.tween ? this.tween.j : Math.round(this.camAt(this.target).cam);
+      /* une scène à paliers s'aborde par son premier palier, pour la lire pas à pas */
+      const s = dir > 0 && this.scenes[base + 1];
+      if (s && s.paliers) { this.allerPalier({ j: s.i, u: s.paliers[0] }); return; }
       this.goTo(base + dir);
+    }
+
+    /* ---------- paliers (data-paliers) ----------
+       Renvoie le palier où mène un pas dans le sens dir, ou null quand ce pas sort des paliers.
+       du (en unités de défilement) : un coup de molette venu d'avant les paliers s'arrête au premier
+       (ou au dernier en remontant) au lieu de les traverser. */
+    palierSuivant(dir, du) {
+      const cur = this.tween ? this.tween.to : this.target, eps = 1e-3;
+      for (const s of this.scenes) {
+        const P = s.paliers;
+        if (!P) continue;
+        const lo = P[0], hi = P[P.length - 1];
+        if (dir > 0) {
+          if (cur < lo - eps) { if (du != null && cur + du >= lo - eps) return { j: s.i, u: lo }; continue; }
+          if (cur >= hi - eps) continue;
+          return { j: s.i, u: P.find((x) => x > cur + eps) };
+        }
+        if (cur > hi + eps) { if (du != null && cur + du <= hi + eps) return { j: s.i, u: hi }; continue; }
+        if (cur <= lo + eps) continue;
+        let u = lo;
+        for (const x of P) if (x < cur - eps) u = x;
+        return { j: s.i, u };
+      }
+      return null;
+    }
+
+    allerPalier(pal) {
+      if (this.reduce) { this.tween = null; this.setScroll(pal.u); this.u = pal.u; this.kick(); return; }
+      const from = this.target;
+      this.tween = { j: pal.j, from, to: pal.u, t0: performance.now(), dur: Math.min(4800, Math.max(1100, Math.abs(pal.u - from) * 2600)) };
+      this.kick();
+    }
+
+    /* un texte qui défile encore dans ce sens garde la molette ou le doigt pour lui */
+    texteDefile(cible, dir) {
+      const cap = cible && cible.closest ? cible.closest('.cap') : null;
+      if (!cap || cap.scrollHeight <= cap.clientHeight + 1) return false;
+      return dir > 0 ? cap.scrollTop + cap.clientHeight < cap.scrollHeight - 1 : cap.scrollTop > 0;
+    }
+
+    /* molette : un geste (suite d'événements sans pause de plus de 220 ms, inertie comprise) = un palier.
+       Renvoie true quand l'événement est consommé. */
+    roue(e) {
+      const now = performance.now();
+      this.derniereRoue = now;
+      if (this.geste && now - this.geste < 220) { this.geste = now; return true; }
+      this.geste = 0;
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY || !this.unit) return false;
+      const dir = e.deltaY > 0 ? 1 : -1;
+      if (this.texteDefile(e.target, dir)) return false;
+      const px = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? this.root.clientHeight : 1);
+      const pal = this.palierSuivant(dir, px / this.unit);
+      if (!pal) return false;
+      this.geste = now;
+      this.allerPalier(pal);
+      return true;
+    }
+
+    /* doigt : un glissement = un palier. Le sens se décide au premier mouvement ; hors des paliers,
+       le défilement reste celui du navigateur. Renvoie true quand le mouvement est consommé. */
+    glisser(e) {
+      const d = this.doigt;
+      if (!d || d.mode === 'natif' || e.touches.length !== 1) return false;
+      const dy = d.y - e.touches[0].clientY;
+      if (d.mode == null) {
+        if (Math.abs(dy) < 4) return false;
+        const dir = dy > 0 ? 1 : -1;
+        d.pal = this.texteDefile(d.cible, dir) ? null : this.palierSuivant(dir, null);
+        d.mode = d.pal ? 'palier' : 'natif';
+        if (!d.pal) return false;
+      }
+      if (!d.fait && Math.abs(dy) > 24) {
+        d.fait = true;
+        if (this.playing) this.setPlaying(false);
+        this.allerPalier(d.pal);
+      }
+      return true;
+    }
+
+    /* défilement libre (inertie, glissement commencé hors des paliers) : il s'arrête au bord des paliers
+       au lieu de les traverser. La barre de défilement, elle, reste libre. */
+    retenir(avant) {
+      if (this.tween || this.playing) return;
+      const now = performance.now();
+      if (!(now - (this.derniereRoue || 0) < 300 || this.doigtPose || now - (this.doigtLeve || 0) < 1500)) return;
+      const t = this.target, eps = 1e-3;
+      for (const s of this.scenes) {
+        const P = s.paliers;
+        if (!P) continue;
+        const lo = P[0], hi = P[P.length - 1];
+        const b = avant <= lo + eps && t > lo + eps ? lo : avant >= hi - eps && t < hi - eps ? hi : null;
+        if (b == null) continue;
+        if (this.derniereRoue && now - this.derniereRoue < 300) this.geste = now;
+        this.setScroll(b);
+        return;
+      }
     }
 
     togglePlay() {
       if (this.playing) { this.setPlaying(false); return; }
-      this.tween = null; this.held = -1; this.hold = 0;
+      this.tween = null; this.held = -1; this.hold = 0; this.palAttente = 0;
       if (this.target >= this.END - .01) { this.setScroll(0); this.u = 0; }
       this.setPlaying(true);
       this.root.focus({ preventScroll: true });
@@ -345,8 +472,19 @@
         if (this.hold < this.holdFor(c.i)) return true;
         this.held = c.i; this.hold = 0;
       }
+      if (this.palAttente) {
+        this.palAttente -= dt;
+        if (this.palAttente > 0) return true;
+        this.palAttente = 0;
+      }
       const rate = c.i === 0 ? 1 / 1600 : (c.travel ? 1 / 5000 : 1 / 6500);
-      this.setScroll(Math.min(this.END, this.target + dt * rate));
+      let next = Math.min(this.END, this.target + dt * rate);
+      const P = this.scenes[c.i] && this.scenes[c.i].paliers;
+      if (P) {
+        const x = P.slice(1, -1).find((v) => v > this.target + 1e-6 && v <= next);
+        if (x != null) { next = x; this.palAttente = 1800; }
+      }
+      this.setScroll(next);
       return true;
     }
 
@@ -613,8 +751,8 @@
     drvJars(s, p) {
       const v = s.v;
       if (!v.j) v.j = { r: this.piece(s, '[data-jr]'), c: this.piece(s, '[data-jc]'), rv: this.piece(s, '[data-rv]'), cv: this.piece(s, '[data-cv]') };
-      const cai = this.seg(p, [[.14, .26, 100, 0], [.36, .48, 0, 60]], 100);
-      const res = this.seg(p, [[.58, .7, 0, 50], [.8, .92, 50, 30]], 0);
+      const cai = this.seg(p, [[.07, .17, 100, 0], [.27, .37, 0, 60]], 100);
+      const res = this.seg(p, [[.47, .57, 0, 50], [.67, .77, 50, 30]], 0);
       v.j.r.style.transform = 'scaleY(' + (res / 120).toFixed(3) + ')';
       v.j.c.style.transform = 'scaleY(' + (cai / 120).toFixed(3) + ')';
       this.setText(v.j.rv, String(Math.round(res)));
