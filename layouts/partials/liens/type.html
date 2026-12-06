@@ -1,0 +1,12 @@
+{{- /* Type d'un lien, pour sa marque (classes charte-lien--* de la charte 1.4, composants.css) :
+       « pdf » pour un fichier PDF, « externe » pour une page d'un autre site, « » pour un lien
+       interne (pas de marque). Les téléchargements ont leur shortcode : {{< telecharger >}}.
+       Utilisé par le rendu des liens du markdown (_markup/render-link.html) et {{< button >}}. */ -}}
+{{- $u := urls.Parse . -}}
+{{- $type := "" -}}
+{{- if strings.HasSuffix (lower $u.Path) ".pdf" -}}
+  {{- $type = "pdf" -}}
+{{- else if and $u.IsAbs (in (slice "http" "https") $u.Scheme) (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+  {{- $type = "externe" -}}
+{{- end -}}
+{{- return $type -}}

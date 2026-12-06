@@ -59,9 +59,9 @@ Ce n'est pas toi qu'on note, c'est ton poste. Il est évalué sur 6 critères, c
 3. Tu additionnes les 6 degrés.
 4. Tu obtiens ta classe (1 à 18) et ton groupe (A à I).
 
-{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="59" as="link" text="→ Référentiel cotation" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="59" as="link" text="Référentiel cotation" >}}
 <br>
-{{< pdf-modal-btn url="/uploads/documents/convention/Classification-Guide.pdf" title="Guide de classification" as="link" text="→ Guide pédagogique (avec exemples)" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/Classification-Guide.pdf" title="Guide de classification" as="link" text="Guide pédagogique (avec exemples)" >}}
 {{< /details >}}
 
 ## Ton salaire minimum {#ton-salaire-minimum}
@@ -84,9 +84,9 @@ En forfait, le minimum est plus haut :
 
 Pour le groupe F (classes 11 et 12), il existe un barème spécifique pendant les 6 premières années d'expérience.
 
-{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="162" as="link" text="→ Barème salaires" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="162" as="link" text="Barème salaires" >}}
 <br>
-{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="163" as="link" text="→ Barème spécifique débutants" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="163" as="link" text="Barème spécifique débutants" >}}
 {{< /details >}}
 
 ## Ta prime d'ancienneté {#ta-prime-danciennete}
@@ -109,11 +109,11 @@ Pour les cadres (classes 11 à 18), il n'y a pas de prime d'ancienneté automati
 
 Chez KUHN, les absences non rémunérées sont exclues de la base de calcul.
 
-{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="164" as="link" text="→ Taux d'ancienneté national" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="164" as="link" text="Taux d'ancienneté national" >}}
 <br>
-{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="125" as="link" text="→ Majorations cadre (haut de page)" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="125" as="link" text="Majorations cadre (haut de page)" >}}
 <br>
-{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="75" as="link" text="→ Indemnités licenciement (bas de page)" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="75" as="link" text="Indemnités licenciement (bas de page)" >}}
 {{< /details >}}
 
 ## Ton temps de travail, tes repos et tes congés {#ton-temps-de-travail}
@@ -136,7 +136,7 @@ Jours de congés d'ancienneté chez KUHN :
 
 Travail de nuit chez KUHN : en poste de nuit, la majoration de 20 % s'applique entre 20 h et 6 h si tu y travailles au moins 2 h, avec un repos compensateur sous conditions. En poste du matin ou d'après-midi, c'est 15 % entre 20 h et 6 h.
 
-{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="160" as="link" text="→ Glossaire" >}}
+{{< pdf-modal-btn url="/uploads/documents/convention/CNN_metallurgie_consolidee-au-20-02-2026.pdf" page="160" as="link" text="Glossaire" >}}
 {{< /details >}}
 
 ## Faire le calcul pour toi

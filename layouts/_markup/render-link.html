@@ -1,0 +1,18 @@
+{{- /* Liens du markdown, avec la marque de leur type (partials/liens/type.html) : un PDF a l'icône
+       de page et « PDF » en gris, un lien vers un autre site la flèche qui sort et s'ouvre dans un
+       nouvel onglet (annoncé aux lecteurs d'écran). Un lien interne reste sans marque.
+       Reprend la résolution des liens portables du thème (BookPortableLinks). */ -}}
+{{- $destination := .Destination -}}
+{{- if .Page.Site.Params.BookPortableLinks -}}
+  {{- $destination = partial "docs/links/portable-link" . -}}
+{{- end -}}
+{{- $type := partial "liens/type.html" $destination -}}
+{{- $onglet := or (eq $type "externe") (and (eq $type "pdf") (urls.Parse $destination).IsAbs) -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}
+  {{- with $type }} class="charte-lien--{{ . }}"{{ end }}
+  {{- if $onglet }} target="_blank" rel="noopener"{{ end }}>
+  {{- .Text | safeHTML -}}
+  {{- if eq $type "pdf" }}<span class="charte-lien__meta">PDF</span>{{ end -}}
+  {{- if $onglet }}<span class="visuellement-cache"> (nouvel onglet)</span>{{ end -}}
+</a>
+{{- /**/ -}}

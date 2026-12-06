@@ -20,7 +20,7 @@ Le simulateur calcule ton salaire minimum selon la convention collective de la m
 
 Tu connais ta classification ? Elle figure sur ta fiche de paie (par exemple F11 ou D7) : saisis-la directement. Sinon, réponds aux six questions sur ton poste et le simulateur l'estime pour toi. Tu précises ensuite ta situation, puis il affiche ton salaire minimum.
 
-{{< button href="https://simulateur.cfdt-kuhn.fr?accord=kuhn" text="Ouvrir le simulateur en plein écran ↗" >}}
+{{< button href="https://simulateur.cfdt-kuhn.fr?accord=kuhn" text="Ouvrir le simulateur en plein écran" >}}
 
 {{< iframe src="https://simulateur.cfdt-kuhn.fr?accord=kuhn&iframe=true&bgcolor=white" height="800px" title="Simulateur de classification et de salaire minimum" >}}
 

@@ -80,8 +80,26 @@ const pdfModalBtnTemplate = {
     { name: "url", label: "Document PDF", type: "image", accept: "pdf", required: true },
     { name: "text", label: "Texte affiché", type: "string", required: true },
     { name: "page", label: "Page à afficher", type: "string" },
-    { name: "as", label: "Style", type: "string", options: [{ value: "link", label: "Lien" }, { value: "button", label: "Bouton" }] },
+    { name: "as", label: "Style", type: "string", options: [{ value: "link", label: "Lien" }, { value: "button", label: "Bouton" }, { value: "ligne", label: "Ligne de liste de documents" }] },
+    { name: "info", label: "Précision en fin de ligne (liste de documents, ex. Tract)", type: "string" },
     { name: "title", label: "Titre de la modale (optionnel)", type: "string" },
+  ],
+};
+
+// Téléchargement d'un fichier du site : flèche vers le bas et taille calculée par Hugo.
+const telechargerTemplate = {
+  name: "telecharger",
+  label: "Bouton de téléchargement",
+  match: {
+    start: "{{<",
+    end: ">}}",
+    name: "telecharger",
+  },
+  fields: [
+    { name: "url", label: "Fichier", type: "image", required: true },
+    { name: "text", label: "Texte affiché", type: "string", required: true },
+    { name: "nom", label: "Nom du fichier enregistré (optionnel)", type: "string" },
+    { name: "as", label: "Style", type: "string", options: [{ value: "bouton", label: "Bouton" }, { value: "lien", label: "Lien" }] },
   ],
 };
 
@@ -201,6 +219,7 @@ const innerTemplates = [
   iframeTemplate,
   htmlTemplate,
   pdfModalBtnTemplate,
+  telechargerTemplate,
   buttonTemplate,
   interactifTemplate,
   tableauKuhnTemplate,

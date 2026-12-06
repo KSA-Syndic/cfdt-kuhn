@@ -1,10 +1,18 @@
-{{- /* Format: {{< pdf-modal-btn url="..." text="..." >}} */ -}}
+{{- /* Format: {{< pdf-modal-btn url="..." text="..." >}}
+       Ouvre un PDF dans la visionneuse du site, à la page donnée. Marque de la charte 1.4
+       (composants.css) : icône de page et « PDF, p. 59 » en gris.
+         as="link" (défaut)  lien dans le texte
+         as="button"         bouton
+         as="ligne"          une ligne de liste de documents (page Documents) : format, titre et
+                             précision (info, sinon « p. 59 ») ; à écrire en élément de liste « - ».
+       Une flèche « → » écrite à la main en début de texte est retirée : l'icône la remplace. */ -}}
 {{- $url := .Get "url" -}}
-{{- $text := .Get "text" | default (path.Base $url) -}}
+{{- $text := .Get "text" | default (path.Base $url) | replaceRE `^\s*→\s*` "" -}}
 {{- $title := .Get "title" | default $text -}}
 {{- $page := .Get "page" | default "1" -}}
 {{- $id := printf "pdf-modal-%s-%s" (substr ($url | md5) 0 8) $page -}}
 {{- $as := .Get "as" | default "link" -}}
+{{- $pageTexte := cond (ne $page "1") (printf "p. %s" $page) "" -}}
 
 {{- /* pdf.js et la fenêtre PDF ne sont chargés que sur les pages qui en ont besoin (docs/inject/body.html) */ -}}
 {{- .Page.Store.Set "pdf" true -}}
@@ -14,8 +22,9 @@
 {{ $modalHtml := partial "pdf-modal-content.html" (dict "id" $id "title" $title "url" $url "page" $page) }}
 
 {{ if eq $as "button" }}
-<a href="{{ $direct }}" class="book-btn" onclick="event.preventDefault(); injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}</a>
+<a href="{{ $direct }}" class="book-btn charte-lien--pdf" onclick="event.preventDefault(); injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}<span class="charte-lien__meta">PDF</span></a>
+{{ else if eq $as "ligne" }}
+<a href="{{ $direct }}" class="charte-document" onclick="event.preventDefault(); injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)"><span class="charte-document__format">PDF</span><span class="charte-document__titre">{{ $text }}</span>{{ with .Get "info" | default $pageTexte }}<span class="charte-document__meta">{{ . }}</span>{{ end }}</a>
 {{ else }}
-<a href="{{ $direct }}" class="pdf-btn-inline" onclick="event.preventDefault(); injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}</a>
+<a href="{{ $direct }}" class="pdf-btn-inline charte-lien--pdf" onclick="event.preventDefault(); injectPdfModal('{{ $id }}', `{{ $modalHtml | safeHTML }}`)">{{ $text }}<span class="charte-lien__meta">PDF{{ with $pageTexte }}, {{ . }}{{ end }}</span></a>
 {{ end }}
-

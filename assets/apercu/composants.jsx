@@ -52,11 +52,15 @@ function Details({ title, open, children }) {
   );
 }
 
+// Même marque que layouts/shortcodes/button.html : flèche qui sort pour un autre site, page pour un PDF.
 function Button({ href, text }) {
   const externe = estExterne(href);
+  const pdf = /\.pdf$/i.test((href || "").split(/[?#]/)[0]);
+  const type = pdf ? " charte-lien--pdf" : externe ? " charte-lien--externe" : "";
   return (
-    <a className="book-btn" href={href} {...(externe ? { target: "_blank", rel: "noopener" } : {})}>
-      {text}
+    <a className={`book-btn${type}`} href={href} {...(externe ? { target: "_blank", rel: "noopener" } : {})}>
+      {(text || "").replace(/\s*↗\s*$/, "")}
+      {pdf && <span className="charte-lien__meta">PDF</span>}
     </a>
   );
 }
@@ -119,11 +123,32 @@ function HtmlEnLigne({ value }) {
 }
 
 // La modale PDF n'est pas chargée dans l'aperçu : le lien ouvre le PDF dans un onglet.
-function PdfModalBtn({ url, text, as }) {
+// Même marque que layouts/shortcodes/pdf-modal-btn.html (lien, bouton ou ligne de documents).
+function PdfModalBtn({ url, text, as, page, info }) {
   const nom = (url || "").split("/").pop();
+  const titre = (text || nom).replace(/^\s*→\s*/, "");
+  const pageTexte = page && page !== "1" ? `p. ${page}` : "";
+  if (as === "ligne")
+    return (
+      <a className="charte-document" href={url} target="_blank" rel="noopener">
+        <span className="charte-document__format">PDF</span>
+        <span className="charte-document__titre">{titre}</span>
+        {(info || pageTexte) && <span className="charte-document__meta">{info || pageTexte}</span>}
+      </a>
+    );
   return (
-    <a className={as === "button" ? "book-btn" : "pdf-btn-inline"} href={url} target="_blank" rel="noopener">
-      {text || nom}
+    <a className={as === "button" ? "book-btn charte-lien--pdf" : "pdf-btn-inline charte-lien--pdf"} href={url} target="_blank" rel="noopener">
+      {titre}
+      <span className="charte-lien__meta">{as === "button" ? "PDF" : ["PDF", pageTexte].filter(Boolean).join(", ")}</span>
+    </a>
+  );
+}
+
+// Téléchargement (layouts/shortcodes/telecharger.html) ; la taille du fichier n'est connue que de Hugo.
+function Telecharger({ url, text, nom, as }) {
+  return (
+    <a className={`${as === "lien" ? "" : "book-btn "}charte-lien--telecharger`} href={url} download={nom || true}>
+      {text || (url || "").split("/").pop()}
     </a>
   );
 }
@@ -249,6 +274,7 @@ const composants = {
   html: Html,
   html_inline: HtmlEnLigne,
   pdf_modal_btn: PdfModalBtn,
+  telecharger: Telecharger,
   interactif: Interactif,
   tableau_kuhn: TableauKuhn,
   bulle_lien: BulleLien,

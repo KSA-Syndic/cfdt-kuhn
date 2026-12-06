@@ -157,6 +157,37 @@ a.bouton--second,
   }
 }
 
+// Liens typés de la charte 1.4 (composants.css : charte-lien--pdf, --telecharger, --externe) sur les
+// boutons du thème : icône et précision dans la couleur du texte, l'écart vient du bouton (gap).
+.markdown a.book-btn[class*="charte-lien--"] {
+  --charte-lien-icone: currentColor;
+
+  &::before,
+  &::after {
+    margin: 0;
+  }
+
+  .charte-lien__meta {
+    margin-left: 0;
+    color: inherit;
+    opacity: 0.75;
+  }
+}
+
+// Liste de documents (pdf-modal-btn as="ligne", page Documents) : la liste markdown prend la forme
+// charte-documents, une ligne par document.
+.markdown ul:has(> li > .charte-document) {
+  display: grid;
+  gap: var(--charte-space-sm);
+  margin: var(--charte-space-md) 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+  }
+}
+
 // Dans le texte : un peu d'air quand ils s'empilent, et retour à la ligne si le texte est long (mobile)
 .markdown a.book-btn[href] {
   margin: var(--charte-space-xs) var(--charte-button-spacing) var(--charte-space-xs) 0;

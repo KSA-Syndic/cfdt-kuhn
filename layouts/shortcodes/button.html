@@ -1,7 +1,13 @@
-{{- /* Format: {{< button href="..." text="Texte" >}} */ -}}
+{{- /* Format: {{< button href="..." text="Texte" >}}
+       Le bouton porte la marque de son lien (partials/liens/type.html) : flèche qui sort pour un
+       autre site (ouvert dans un nouvel onglet), icône de page et « PDF » pour un PDF. La flèche
+       « ↗ » écrite à la main en fin de texte est retirée : l'icône la remplace. */ -}}
 {{- $href := partial "docs/links/portable-link" (dict "Page" .Page "Destination" (.Get "href")) -}}
 {{- $isRemote := (urls.Parse $href).IsAbs -}}
-{{- $text := .Get "text" -}}
+{{- $type := partial "liens/type.html" $href -}}
+{{- $text := .Get "text" | replaceRE `\s*↗\s*$` "" -}}
+{{- $classe := "book-btn" -}}
+{{- with $type }}{{ $classe = printf "book-btn charte-lien--%s" . }}{{ end -}}
 {{- $attributes := partial "docs/text/mapper" (dict
   "attributes" (cond .IsNamedParams .Params dict)
   "set" (dict
@@ -10,11 +16,13 @@
     "rel" "noopener"
   )
   "merge" (dict
-    "class" "book-btn"
+    "class" $classe
   )
-  "delete" (cond $isRemote (slice) (slice "target" "rel"))
+  "delete" (cond $isRemote (slice "text") (slice "target" "rel" "text"))
 ) -}}
 <a {{ partial "docs/html-attrs" $attributes | safeHTMLAttr }}>
   {{- $text -}}
+  {{- if eq $type "pdf" }}<span class="charte-lien__meta">PDF</span>{{ end -}}
+  {{- if $isRemote }}<span class="visuellement-cache"> (nouvel onglet)</span>{{ end -}}
 </a>
 {{- /* remove whitespaces */ -}}

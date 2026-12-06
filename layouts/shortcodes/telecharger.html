@@ -1,0 +1,28 @@
+{{- /* Format: {{< telecharger url="/uploads/documents/….pdf" text="Télécharger la convention" >}}
+       Lien de téléchargement : le fichier s'enregistre au lieu de s'ouvrir. Marque de la charte 1.4
+       (composants.css) : flèche vers le bas et taille du fichier en gris, calculée à la compilation
+       pour un fichier du site (static/).
+         nom   nom du fichier enregistré (défaut : celui de l'adresse)
+         as    « bouton » (défaut) ou « lien » (dans le texte, avec le format : « PDF, 1,9 Mo ») */ -}}
+{{- $url := .Get "url" -}}
+{{- $text := .Get "text" | default (path.Base $url) -}}
+{{- $nom := .Get "nom" | default (path.Base $url) -}}
+{{- $as := .Get "as" | default "bouton" -}}
+{{- $format := path.Ext $url | strings.TrimPrefix "." | upper -}}
+{{- $taille := "" -}}
+{{- $fichier := path.Join "static" $url -}}
+{{- if and (not (urls.Parse $url).IsAbs) (os.FileExists $fichier) -}}
+  {{- $octets := float (os.Stat $fichier).Size -}}
+  {{- if ge $octets 1048576.0 -}}
+    {{- $taille = replace (printf "%.1f Mo" (div $octets 1048576)) "." "," -}}
+  {{- else -}}
+    {{- $taille = printf "%.0f ko" (math.Ceil (div $octets 1024)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $meta := $taille -}}
+{{- if and (ne $as "bouton") $format }}{{ $meta = cond (eq $taille "") $format (printf "%s, %s" $format $taille) }}{{ end -}}
+<a href="{{ $url }}" download="{{ $nom }}" class="{{ if eq $as "bouton" }}book-btn {{ end }}charte-lien--telecharger">
+  {{- $text -}}
+  {{- with $meta }}<span class="charte-lien__meta">{{ . }}</span>{{ end -}}
+</a>
+{{- /**/ -}}

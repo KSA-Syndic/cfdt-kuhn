@@ -20,7 +20,7 @@ L'assistant répond à tes questions sur la convention collective de la métallu
 
 Il tourne sur NotebookLM, un service de Google : il te faut un compte Google, c'est gratuit.
 
-{{< button href="https://notebooklm.google.com/notebook/bbac285e-4d34-467d-81fb-c2b482f0ad3a" text="Ouvrir l'assistant ↗" >}}
+{{< button href="https://notebooklm.google.com/notebook/bbac285e-4d34-467d-81fb-c2b482f0ad3a" text="Ouvrir l'assistant" >}}
 
 ## Quoi lui demander
 
