@@ -41,3 +41,37 @@ document.addEventListener('click', function (e) {
   var lien = plus.closest('.carte').querySelector('.carte__titre a');
   if (lien) lien.click();
 });
+
+// Contacts protégés ({{< contact-protege >}}) : la donnée est encodée dans la page, coupée en deux
+// attributs. On la reconstitue en lien tel: ou mailto: au premier geste réel du visiteur (souris,
+// toucher, clavier) : un robot qui lit la page, même en exécutant le JavaScript, ne la voit pas.
+(function () {
+  'use strict';
+  var proteges = Array.prototype.slice.call(document.querySelectorAll('[data-protege]'));
+  if (!proteges.length) return;
+  var gestes = ['pointermove', 'pointerdown', 'touchstart', 'keydown'];
+
+  function reveler(e) {
+    gestes.forEach(function (g) { window.removeEventListener(g, reveler, true); });
+    var cible = e && e.target && e.target.closest ? e.target.closest('[data-protege]') : null;
+    var aClique = e && e.type === 'pointerdown' || e && e.type === 'click';
+    proteges.forEach(function (el) {
+      if (el.hasAttribute('data-revele')) return;
+      var valeur;
+      try { valeur = atob(el.getAttribute('data-b') + el.getAttribute('data-a')); } catch (err) { return; }
+      var tel = el.getAttribute('data-protege') === 'tel';
+      var lien = document.createElement('a');
+      lien.href = tel ? 'tel:' + valeur.replace(/[^\d+]/g, '') : 'mailto:' + valeur;
+      lien.textContent = valeur;
+      el.setAttribute('data-revele', '');
+      el.replaceChildren(lien);
+      if (aClique && el === cible) lien.focus();
+    });
+  }
+
+  gestes.forEach(function (g) { window.addEventListener(g, reveler, { capture: true, passive: true }); });
+  proteges.forEach(function (el) {
+    var bouton = el.querySelector('button');
+    if (bouton) bouton.addEventListener('click', reveler);
+  });
+})();

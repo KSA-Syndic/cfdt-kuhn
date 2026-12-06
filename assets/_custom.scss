@@ -360,10 +360,43 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
 .markdown .book-card:has(.markdown-inner > :first-child a[href]:not(.anchor)) {
   position: relative;
 
-  .markdown-inner > :first-child a[href]:not(.anchor)::after {
+  .markdown-inner > :first-child a[href]:not(.anchor):not(.charte-lien--externe)::after,
+  // un lien externe garde son ::after pour l'icône (charte-lien--externe) : la carte s'étend par ::before
+  .markdown-inner > :first-child a.charte-lien--externe[href]::before {
     content: "";
     position: absolute;
     inset: 0;
+  }
+}
+
+// Contact protégé ({{< contact-protege >}}, navigation.js) : avant d'être révélé, un bouton qui a
+// l'air d'un lien ; même hauteur avant et après, pour que rien ne saute
+.protege {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--charte-size-target);
+}
+
+.protege__bouton {
+  min-height: var(--charte-size-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--charte-color-link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--charte-color-link-hover);
+    text-decoration-style: solid;
+  }
+
+  &:focus-visible {
+    outline: var(--charte-border-width-strong) solid var(--charte-color-focus);
+    outline-offset: 2px;
   }
 }
 

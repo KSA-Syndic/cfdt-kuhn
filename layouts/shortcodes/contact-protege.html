@@ -1,0 +1,17 @@
+{{- /* Format: {{< contact-protege tel="06 12 34 56 78" >}} ou {{< contact-protege email="nom@exemple.fr" >}}
+       Numéro ou adresse protégé des robots qui lisent les pages : la donnée n'est jamais écrite en
+       clair dans le HTML. Hugo l'encode (base64, coupée en deux attributs dans le désordre) ;
+       navigation.js la reconstitue en lien tel: ou mailto: au premier geste du visiteur (souris,
+       toucher, clavier), ou au clic sur « Afficher… ». Sans JavaScript, la donnée reste masquée.
+       Limite : la valeur reste lisible dans le fichier markdown du dépôt. */ -}}
+{{- $type := "email" -}}
+{{- with .Get "tel" }}{{ $type = "tel" }}{{ end -}}
+{{- $valeur := or (.Get "tel") (.Get "email") -}}
+{{- if not $valeur -}}{{- errorf "contact-protege : il faut tel ou email (%s)" .Position -}}{{- end -}}
+{{- $code := base64Encode $valeur -}}
+{{- $moitie := div (len $code) 2 -}}
+<span class="protege" data-protege="{{ $type }}" data-a="{{ substr $code $moitie }}" data-b="{{ substr $code 0 $moitie }}">
+  {{- /**/ -}}<button type="button" class="protege__bouton">{{ if eq $type "tel" }}Afficher le numéro{{ else }}Afficher l'adresse{{ end }}</button>
+  {{- /**/ -}}<noscript> (visible avec JavaScript activé)</noscript>
+</span>
+{{- /**/ -}}

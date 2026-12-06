@@ -144,6 +144,12 @@ function PdfModalBtn({ url, text, as, page, info }) {
   );
 }
 
+// Contact protégé (layouts/shortcodes/contact-protege.html) : dans l'admin, la donnée s'affiche en clair.
+function ContactProtege({ tel, email }) {
+  const valeur = tel || email || "";
+  return <a href={tel ? `tel:${valeur.replace(/[^\d+]/g, "")}` : `mailto:${valeur}`}>{valeur}</a>;
+}
+
 // Téléchargement (layouts/shortcodes/telecharger.html) ; la taille du fichier n'est connue que de Hugo.
 function Telecharger({ url, text, nom, as }) {
   return (
@@ -275,6 +281,7 @@ const composants = {
   html_inline: HtmlEnLigne,
   pdf_modal_btn: PdfModalBtn,
   telecharger: Telecharger,
+  contact_protege: ContactProtege,
   interactif: Interactif,
   tableau_kuhn: TableauKuhn,
   bulle_lien: BulleLien,

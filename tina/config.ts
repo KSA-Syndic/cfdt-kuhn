@@ -86,6 +86,22 @@ const pdfModalBtnTemplate = {
   ],
 };
 
+// Numéro ou adresse e-mail protégé des robots (layouts/shortcodes/contact-protege.html) : remplir
+// l'un des deux champs.
+const contactProtegeTemplate = {
+  name: "contact_protege",
+  label: "Téléphone ou e-mail protégé",
+  match: {
+    start: "{{<",
+    end: ">}}",
+    name: "contact-protege",
+  },
+  fields: [
+    { name: "tel", label: "Numéro de téléphone", type: "string" },
+    { name: "email", label: "Adresse e-mail", type: "string" },
+  ],
+};
+
 // Téléchargement d'un fichier du site : flèche vers le bas et taille calculée par Hugo.
 const telechargerTemplate = {
   name: "telecharger",
@@ -220,6 +236,7 @@ const innerTemplates = [
   htmlTemplate,
   pdfModalBtnTemplate,
   telechargerTemplate,
+  contactProtegeTemplate,
   buttonTemplate,
   interactifTemplate,
   tableauKuhnTemplate,
