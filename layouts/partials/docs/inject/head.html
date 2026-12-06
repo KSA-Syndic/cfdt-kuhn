@@ -2,6 +2,27 @@
        polices servies par le site (aucun CDN), variables --charte-*, puis la couche de compatibilité
        qui redonne aux variables de hugo-book les valeurs de la charte. Chargée après la feuille du thème. */ -}}
 {{- partialCached "charte/css.html" . "charte" -}}
+{{- /* Feuilles de style introuvables après un déploiement : GitHub Pages garde le HTML 10 minutes en
+       cache (max-age=600), et une page restée en cache demande alors des feuilles à empreinte qui
+       n'existent plus (404, page sans style ; vu dans l'aperçu Tina). Un script en ligne attend les
+       feuilles qui le précèdent : si l'une du site n'a pas chargé, on recharge la page une fois, ce qui
+       redemande le HTML à jour. Une seule fois par adresse et par session, pour ne pas boucler. */ -}}
+<script>
+(function () {
+  var cle = 'feuille-rechargee:' + location.pathname;
+  var manque = Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) {
+    if (l.href.indexOf(location.origin + '/') !== 0) return false;
+    // une feuille en 404 existe quand même, mais vide
+    try { return !l.sheet || l.sheet.cssRules.length === 0; } catch (e) { return false; }
+  });
+  try {
+    if (!manque) { sessionStorage.removeItem(cle); return; }
+    if (sessionStorage.getItem(cle)) return;
+    sessionStorage.setItem(cle, '1');
+  } catch (e) { return; }
+  location.reload();
+})();
+</script>
 {{- if eq .Type "apercu" }}<meta name="robots" content="noindex, nofollow">{{ end }}
 {{- if eq .Type "recherche" }}<meta name="robots" content="noindex">{{ end }}
 {{- /* Données des pages interactives (/interactifs/_donnees/) : publiées dès la page d'accueil,
