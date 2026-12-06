@@ -19,9 +19,9 @@ Une question sur ta paie ou tes horaires, un souci avec ton responsable ? Écris
 {{< /card >}}
 
 {{< card >}}
-#### **[Sur Facebook](https://www.facebook.com/groups/322112914069598/)**
+#### Sur Facebook
 
-Rejoins le groupe CFDT KUHN pour suivre l'actu de la section.
+Rejoins le [groupe CFDT KUHN](https://www.facebook.com/groups/322112914069598/) pour suivre l'actu de la section.
 {{< /card >}}
 {{% /columns %}}
 
