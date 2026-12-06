@@ -315,7 +315,9 @@ const cardTemplate = {
   },
   fields: [
     { name: "href", label: "Lien (facultatif, toute la carte devient cliquable)", type: "string" },
-    { name: "children", label: "Contenu", type: "rich-text" },
+    // mêmes shortcodes que dans un encart (téléphone protégé, bouton, PDF…) : sans eux, Tina ne sait
+    // ni afficher ni modifier un shortcode posé dans une carte (page Contact)
+    { name: "children", label: "Contenu", type: "rich-text", templates: innerTemplates },
   ],
 };
 
