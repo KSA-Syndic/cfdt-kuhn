@@ -1024,16 +1024,6 @@ a.marque,
   margin-bottom: var(--charte-space-lg);
 }
 
-.lien-fleche {
-  display: inline-flex;
-  flex: none;
-  text-decoration: underline;
-  align-items: center;
-  gap: var(--charte-space-xs);
-  min-height: var(--charte-size-target);
-  font-weight: var(--charte-font-weight-semibold);
-}
-
 .acces {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

@@ -2,7 +2,8 @@
        orange pâle, les 3 dernières actualités, les accès rapides « Mes droits » et « Outils », puis
        la suite du texte de _index.md. Les cartes et les tuiles se calculent toutes seules.
        Écran allégé : cartes réduites à la date et au titre (le résumé s'ouvre au survol), tuiles
-       réduites au titre ; la présentation de chaque rubrique est sur sa propre page. */ -}}
+       réduites au titre ; la présentation de chaque rubrique est sur sa propre page. Pas de lien
+       « Toutes les actualités » : le bouton « Lire les actualités » du bandeau et le menu y mènent. */ -}}
 {{ define "main" }}
 {{- $contenu := .Content }}
 {{- $hero := "" }}
@@ -37,7 +38,6 @@
     <section class="bloc" aria-labelledby="titre-dernieres">
       <div class="bloc__tete">
         <h2 class="titre-bloc" id="titre-dernieres">Dernières actualités</h2>
-        <a class="lien-fleche" href="{{ $actus.RelPermalink }}">Toutes les actualités <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></a>
       </div>
       <ul class="grille-cartes">
         {{- range . }}
