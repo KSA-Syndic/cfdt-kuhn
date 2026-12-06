@@ -1,13 +1,12 @@
 {{- /* Mise en page d'une fiche (docs/single.html, posts/single.html) : fil d'Ariane, titre, date et
        sujets, texte, voisins dans la rubrique, « À lire aussi ». À droite sur ordinateur, le sommaire
-       (si bookToC le demande) et un encadré contact ; sur mobile, le sommaire est replié en haut.
+       (si bookToC le demande) ; sur mobile, il est replié en haut. Pas d'encadré contact : le
+       bouton de l'en-tête reste visible (entete-site.html).
        Classes recopiées dans l'aperçu Tina (assets/apercu/index.jsx, Page).
        Recherche (docs/recherche.md) : Pagefind n'indexe que .fiche__corps (data-pagefind-body), sans
        le sommaire, les voisins ni « À lire aussi », avec sa rubrique en métadonnée. */ -}}
 {{- $page := . -}}
 {{- $sommaire := partial "docs/toc-show" . -}}
-{{- $contact := site.GetPage "/contact" -}}
-{{- $avecContact := and $contact (ne $contact .) -}}
 {{- /* rubrique affichée dans les résultats : la section (Actualités, Mes droits, Outils), sinon la
        page seule elle-même (Documents, Contact) */ -}}
 {{- $rubrique := or (partial "navigation/rubrique.html" .) . -}}
@@ -16,7 +15,7 @@
     {{ partial "navigation/ariane.html" . }}
   </div>
 
-  <div class="fiche{{ if not (or $sommaire $avecContact) }} fiche--seule{{ end }}">
+  <div class="fiche{{ if not $sommaire }} fiche--seule{{ end }}">
     <div class="fiche__corps" data-pagefind-body data-pagefind-meta="rubrique:{{ partial "navigation/libelle.html" $rubrique }}">
       {{ partial "navigation/entete.html" . }}
 
@@ -48,19 +47,11 @@
       {{- end }}
     </div>
 
-    {{- if or $sommaire $avecContact }}
+    {{- if $sommaire }}
     <aside class="fiche__aside" data-pagefind-ignore>
       <div class="sommaire">
-        {{- if $sommaire }}
         <p class="sommaire__titre" id="sommaire-titre">Sur cette page</p>
         {{ replace (partial "docs/toc" .) `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-labelledby="sommaire-titre">` | safeHTML }}
-        {{- end }}
-        {{- if $avecContact }}
-        <div class="contact-aside">
-          <p>Une question sur ce sujet&nbsp;? La section peut t'aider.</p>
-          <a class="bouton bouton--second" href="{{ $contact.RelPermalink }}">Nous contacter</a>
-        </div>
-        {{- end }}
       </div>
     </aside>
     {{- end }}

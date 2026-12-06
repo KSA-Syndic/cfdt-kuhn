@@ -1,4 +1,6 @@
-{{- /* Pied de page du site : la section, les rubriques, un bloc contact. */ -}}
+{{- /* Pied de page du site : la section, les rubriques, un bloc contact. Le contact y est un lien
+       dans la phrase, pas un bouton : le bouton de l'en-tête, toujours visible, suffit
+       (entete-site.html). La page Contact n'est donc pas répétée dans les rubriques. */ -}}
 {{- $contact := site.GetPage "/contact" -}}
 <footer class="pied-site" data-pagefind-ignore>
   <div class="conteneur pied-site__in">
@@ -9,23 +11,21 @@
     <nav aria-label="Rubriques (pied de page)">
       <h2>Rubriques</h2>
       <ul>
-        {{- range partial "navigation/rubriques.html" . }}
+        {{- range partial "navigation/rubriques.html" . }}{{ if ne . $contact }}
         <li><a href="{{ .RelPermalink }}">{{ partial "navigation/libelle.html" . }}</a></li>
-        {{- end }}
+        {{- end }}{{ end }}
       </ul>
     </nav>
     {{- with $contact }}
     <div>
       <h2>Contact</h2>
-      <p>Une question sur tes droits, un souci au travail&nbsp;? Écris à la section ou viens en parler à tes élu·es.</p>
-      <a class="bouton bouton--second" href="{{ .RelPermalink }}">Nous contacter</a>
+      <p>Une question sur tes droits, un souci au travail&nbsp;? <a href="{{ .RelPermalink }}">Écris à la section</a> ou viens en parler à tes élu·es.</p>
     </div>
     {{- end }}
   </div>
   <div class="conteneur">
     <div class="pied-site__bas">
       <p>Section syndicale CFDT KUHN</p>
-      {{- with $contact }}<p><a href="{{ .RelPermalink }}">Contact</a></p>{{ end }}
     </div>
     {{ partial "docs/inject/footer" . }}
   </div>

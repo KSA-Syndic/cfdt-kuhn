@@ -1046,10 +1046,11 @@ a.pastille {
     color: var(--charte-color-link);
   }
 
+  // sujet choisi : l'orange officiel du bouton principal
   &[aria-current] {
-    border-color: var(--charte-color-primary-strong);
-    background: var(--charte-color-primary-strong);
-    color: var(--charte-color-text-on-primary);
+    border-color: var(--charte-color-button-primary-background);
+    background: var(--charte-color-button-primary-background);
+    color: var(--charte-color-button-primary-text);
   }
 }
 
@@ -1259,22 +1260,6 @@ a.pastille {
     border-left-color: var(--charte-color-primary);
     color: var(--charte-color-text);
     font-weight: var(--charte-font-weight-semibold);
-  }
-}
-
-.contact-aside {
-  margin-top: var(--charte-space-xl);
-  padding: var(--charte-space-md);
-  border-radius: var(--charte-radius-card);
-  background: var(--charte-color-background-subtle);
-  font-size: var(--charte-font-size-sm);
-
-  p {
-    margin: 0 0 var(--charte-space-sm);
-  }
-
-  .bouton {
-    width: 100%;
   }
 }
 
@@ -1491,6 +1476,14 @@ a.pastille {
 
 .page-recherche__plus {
   margin-top: var(--charte-space-lg);
+}
+
+// Contact : sur grand écran, le bouton de l'en-tête suffit ; la rubrique ne revient qu'en largeur
+// intermédiaire, où le bouton est masqué (entete-site.html)
+@media (min-width: 68rem) {
+  .nav-principale__contact {
+    display: none;
+  }
 }
 
 // ---------- Largeur intermédiaire : sans le bouton (Contact reste dans les rubriques) ----------

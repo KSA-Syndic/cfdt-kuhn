@@ -1,4 +1,7 @@
 {{- /* En-tête du site, collé en haut. Ordinateur : marque, rubriques, recherche, bouton « Nous contacter ».
+       Le contact n'a qu'un accès par écran : ce bouton, toujours visible. La rubrique Contact ne
+       s'affiche dans la barre qu'en largeur intermédiaire, où le bouton est masqué ; le menu mobile
+       a son propre bouton. Ni l'encart des fiches ni le pied de page n'en ajoutent un autre.
        Mobile (sous 56rem) : marque, loupe et menu, deux <details> qui s'ouvrent sans JS ; la loupe
        affiche le même champ de recherche (la règle .m-loupe[open] ~ .recherche, dans _navigation.scss).
        Recherche : Pagefind (docs/recherche.md, assets/recherche.js). Sans JS, le formulaire envoie
@@ -17,7 +20,7 @@
       <ul>
         {{- range $rubriques }}
         {{- $ici := partial "navigation/ici.html" (dict "Lien" . "Courante" $courante) }}
-        <li><a href="{{ .RelPermalink }}"{{ with $ici }} aria-current="{{ . }}"{{ end }}>{{ partial "navigation/libelle.html" . }}</a></li>
+        <li{{ if eq . $contact }} class="nav-principale__contact"{{ end }}><a href="{{ .RelPermalink }}"{{ with $ici }} aria-current="{{ . }}"{{ end }}>{{ partial "navigation/libelle.html" . }}</a></li>
         {{- end }}
       </ul>
     </nav>
@@ -42,7 +45,7 @@
     </form>
 
     {{- with $contact }}
-    <a class="bouton entete-site__contact" href="{{ .RelPermalink }}">Nous contacter</a>
+    <a class="bouton entete-site__contact" href="{{ .RelPermalink }}"{{ if eq . $courante }} aria-current="page"{{ end }}>Nous contacter</a>
     {{- end }}
 
     <details class="m-menu">
@@ -55,13 +58,13 @@
         <nav class="m-nav" aria-label="Rubriques (menu mobile)">
           <ul>
             <li><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Accueil <svg class="icone" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
-            {{- range $rubriques }}
+            {{- range $rubriques }}{{ if ne . $contact }}
             {{- $ici := partial "navigation/ici.html" (dict "Lien" . "Courante" $courante) }}
             <li><a href="{{ .RelPermalink }}"{{ with $ici }} aria-current="{{ . }}"{{ end }}>{{ partial "navigation/libelle.html" . }} <svg class="icone" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
-            {{- end }}
+            {{- end }}{{ end }}
           </ul>
           {{- with $contact }}
-          <a class="bouton" href="{{ .RelPermalink }}">Nous contacter</a>
+          <a class="bouton" href="{{ .RelPermalink }}"{{ if eq . $courante }} aria-current="page"{{ end }}>Nous contacter</a>
           {{- end }}
         </nav>
       </div>
