@@ -17,8 +17,21 @@ html {
   scroll-padding-top: calc(var(--entete-h) + var(--charte-space-md));
 }
 
+// Pied de page en bas de l'écran même quand la page est courte : le contenu prend la place qui reste
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   line-height: var(--charte-font-line-height-normal);
+}
+
+.site-contenu {
+  flex: 1 0 auto;
+}
+
+.pied-site {
+  flex-shrink: 0;
 }
 
 // Titres de la coque en gras (hugo-book les remet en graisse normale)
