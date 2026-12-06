@@ -458,6 +458,17 @@ html.full-width-post-expanded .conteneur:has(.full-width-post) {
   transform: scale(1.04);
 }
 
+// Au survol, seul le titre se souligne, comme sur les autres cartes : le soulignement des liens du
+// texte (.markdown a[href]:hover, plus fort que .bulle-lien:hover) ne s'étend pas à toute la carte.
+.markdown a.bulle-lien[href]:is(:hover, :focus-visible) {
+  text-decoration: none;
+
+  .bulle-lien__titre {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
 .bulle-lien__texte {
   display: flex;
   flex: 1;

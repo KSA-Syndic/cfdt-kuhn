@@ -201,6 +201,12 @@ a.bouton--second,
   }
 }
 
+// Une ligne de document est un lien du texte : seul son titre se souligne au survol (composants.css),
+// pas le format ni la précision (.markdown a[href]:hover souligne tout le lien).
+.markdown a.charte-document[href]:hover {
+  text-decoration: none;
+}
+
 // Dans le texte : un peu d'air quand ils s'empilent, et retour à la ligne si le texte est long (mobile)
 .markdown a.book-btn[href] {
   margin: var(--charte-space-xs) var(--charte-button-spacing) var(--charte-space-xs) 0;
