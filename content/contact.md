@@ -31,7 +31,7 @@ Rejoins le [groupe CFDT KUHN](https://www.facebook.com/groups/322112914069598/) 
 {{< card >}}
 #### Franck MUHR
 
-{{< contact-protege tel="07 63 43 62 49" >}}
+{{< contact-protege tel="06 98 33 30 77" >}}
 {{< /card >}}
 
 {{< card >}}
