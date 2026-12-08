@@ -1,10 +1,10 @@
 ---
 draft: false
-weight: 5
 title: Contact
 date: 2025-11-24T00:00:00.000Z
 bookToC: false
 type: posts
+weight: 5
 ---
 
 Une question sur ta paie ou tes horaires, un souci avec ton responsable ? Écris-nous ou appelle directement un délégué. Syndiqué·e ou non, la section CFDT KUHN est là pour t'écouter et défendre tes droits.
@@ -43,6 +43,6 @@ Rejoins le [groupe CFDT KUHN](https://www.facebook.com/groups/322112914069598/) 
 {{< card >}}
 #### Yavuz BASTURK
 
-{{< contact-protege tel="06 65 95 96 06" >}}
+{{< contact-protege tel="07 70 01 52 98" >}}
 {{< /card >}}
 {{% /columns %}}
