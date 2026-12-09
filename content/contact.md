@@ -7,7 +7,7 @@ type: posts
 weight: 5
 ---
 
-Une question sur ta paie ou tes horaires, un souci avec ton responsable ? Écris-nous par e-mail, sur Facebook ou sur Messenger, ou appelle directement un délégué. Syndiqué·e ou non, la section CFDT KUHN est là pour t'écouter et défendre tes droits.
+Une question sur ta paie ou tes horaires, un souci avec ton responsable ? Écris-nous par e-mail ou sur Facebook, ou appelle directement un délégué. Syndiqué·e ou non, la section CFDT KUHN est là pour t'écouter et défendre tes droits.
 
 ## Nous écrire
 
@@ -21,7 +21,7 @@ Une question sur ta paie ou tes horaires, un souci avec ton responsable ? Écris
 {{< card >}}
 #### Sur Facebook
 
-Rejoins le [groupe CFDT KUHN](https://www.facebook.com/groups/322112914069598/) pour suivre l'actu de la section.
+[Rejoins le groupe CFDT KUHN](https://www.facebook.com/groups/322112914069598/)
 {{< /card >}}
 {{% /columns %}}
 
