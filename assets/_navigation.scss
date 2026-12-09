@@ -201,6 +201,31 @@ a.bouton--second,
   }
 }
 
+// Parties d'un même document (liste imbriquée sous sa ligne, ex. les sections de la convention sous
+// « Texte complet ») : décalées, reliées par un trait à gauche et en lignes plus compactes, pour
+// montrer qu'elles renvoient au même fichier. La hauteur minimale reste celle d'une cible tactile.
+.markdown li > ul:has(> li > .charte-document) {
+  gap: var(--charte-space-xs);
+  margin: var(--charte-space-xs) 0 0 var(--charte-space-md);
+  padding-left: var(--charte-space-md);
+  border-left: var(--charte-border-width-strong) solid var(--charte-color-border-strong);
+
+  .charte-document {
+    gap: var(--charte-space-sm);
+    padding: var(--charte-space-xs) var(--charte-space-sm);
+  }
+
+  .charte-document__format {
+    width: 1.75rem;
+    height: 2.125rem;
+    font-size: 0.625rem;
+  }
+
+  .charte-document__titre {
+    font-size: var(--charte-font-size-sm);
+  }
+}
+
 // Une ligne de document est un lien du texte : seul son titre se souligne au survol (composants.css),
 // pas le format ni la précision (.markdown a[href]:hover souligne tout le lien).
 .markdown a.charte-document[href]:hover {
